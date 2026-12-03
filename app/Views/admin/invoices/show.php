@@ -21,7 +21,7 @@
 
 <?php if (session()->getFlashdata('success')): ?>
   <div class="alert alert-dismissible fade show d-flex align-items-center gap-3 mb-4"
-       style="background:#1877f2;border:none;border-radius:10px;color:#fff;font-size:14px;padding:14px 20px;">
+       style="background:#2898D0;border:none;border-radius:10px;color:#fff;font-size:14px;padding:14px 20px;">
     <i class="bi bi-check-circle-fill" style="font-size:18px;"></i>
     <span><?= session()->getFlashdata('success') ?></span>
     <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" style="filter:brightness(0) invert(1);"></button>
@@ -35,7 +35,7 @@
 
       <div class="d-flex justify-content-between align-items-start mb-4">
         <div>
-          <h2 style="font-size:24px;font-weight:800;color:#1877f2;">💻 AITS</h2>
+          <img src="<?= base_url('/public/assets/images/logo.png') ?>" alt="alin it SERVICES" style="height:44px;width:auto;object-fit:contain;display:block;margin-bottom:4px;">
           <p style="font-size:13px;color:#6b7280;margin:0;">Alin IT Services<br>alinitservices.com</p>
         </div>
         <div class="text-end">
@@ -105,7 +105,7 @@
         <div style="font-size:13px;color:#6b7280;margin-bottom:24px;"><strong>Notes:</strong> <?= esc($invoice['notes']) ?></div>
       <?php endif; ?>
 
-      <div style="background:#1877f2;border-radius:10px;padding:16px 24px;">
+      <div style="background:#2898D0;border-radius:10px;padding:16px 24px;">
         <div class="d-flex justify-content-between align-items-center">
           <span style="color:rgba(255,255,255,.8);font-size:14px;">Total Due</span>
           <span style="color:#fff;font-size:24px;font-weight:800;">$<?= number_format($invoice['amount'], 2) ?></span>
@@ -132,6 +132,9 @@
             <button type="submit" class="btn btn-outline-warning w-100"><i class="bi bi-arrow-counterclockwise me-1"></i> Mark as Unpaid</button>
           </form>
         <?php endif; ?>
+        <a href="<?= base_url('admin/invoices/edit/' . $invoice['id']) ?>" class="btn btn-outline-primary w-100 mb-2">
+          <i class="bi bi-pencil me-1"></i> Edit Invoice
+        </a>
         <form action="<?= base_url('admin/invoices/delete/' . $invoice['id']) ?>" method="POST"
               onsubmit="return confirm('Delete this invoice?')">
           <?= csrf_field() ?>
@@ -140,13 +143,15 @@
       </div>
     </div>
 
+    <?= view('admin/partials/history', ['history' => $history ?? [], 'creator' => $creator ?? null, 'createdAt' => $invoice['created_at'] ?? null]) ?>
+
     <!-- Invoice summary -->
     <div class="card border-0 shadow-sm rounded-3 mb-3">
       <div class="card-body p-4">
         <h6 style="font-size:13px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:16px;">Invoice Info</h6>
         <table style="font-size:13px;width:100%;">
           <tr><td style="color:var(--text-muted);padding-bottom:10px;">Number</td><td class="text-end" style="font-weight:600;"><?= esc($invoice['invoice_number']) ?></td></tr>
-          <tr><td style="color:var(--text-muted);padding-bottom:10px;">Amount</td><td class="text-end" style="font-weight:700;color:#1877f2;">$<?= number_format($invoice['total_amount'] ?? $invoice['amount'], 2) ?></td></tr>
+          <tr><td style="color:var(--text-muted);padding-bottom:10px;">Amount</td><td class="text-end" style="font-weight:700;color:#2898D0;">$<?= number_format($invoice['total_amount'] ?? $invoice['amount'], 2) ?></td></tr>
           <tr><td style="color:var(--text-muted);padding-bottom:10px;">Status</td><td class="text-end"><span class="badge badge-<?= $invoice['status'] ?> rounded-pill px-3"><?= ucfirst($invoice['status']) ?></span></td></tr>
           <tr><td style="color:var(--text-muted);padding-bottom:10px;">Issue Date</td><td class="text-end"><?= $invoice['issue_date'] ? date('M d, Y', strtotime($invoice['issue_date'])) : '—' ?></td></tr>
           <tr><td style="color:var(--text-muted);padding-bottom:10px;">Due Date</td><td class="text-end"><?= $invoice['due_date'] ? date('M d, Y', strtotime($invoice['due_date'])) : '—' ?></td></tr>
@@ -169,7 +174,7 @@
         </div>
 
         <div class="d-flex align-items-center gap-3 mb-3">
-          <div style="width:40px;height:40px;border-radius:50%;background:#1877f2;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;flex-shrink:0;">
+          <div style="width:40px;height:40px;border-radius:50%;background:#2898D0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;flex-shrink:0;">
             <?= strtoupper(mb_substr($invoice['user_name'], 0, 1)) ?>
           </div>
           <div>
@@ -184,7 +189,7 @@
           <tr>
             <td style="color:var(--text-muted);padding-bottom:8px;vertical-align:top;">Email</td>
             <td class="text-end" style="padding-bottom:8px;">
-              <a href="mailto:<?= esc($invoice['user_email']) ?>" style="color:#1877f2;font-weight:500;"><?= esc($invoice['user_email']) ?></a>
+              <a href="mailto:<?= esc($invoice['user_email']) ?>" style="color:#2898D0;font-weight:500;"><?= esc($invoice['user_email']) ?></a>
             </td>
           </tr>
           <?php if (!empty($invoice['phone'])): ?>

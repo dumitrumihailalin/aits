@@ -1,22 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<?= service('request')->getLocale() ?>">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title><?= esc($title) ?></title>
   <meta name="description" content="<?= esc($metaDesc) ?>">
-  <link rel="canonical" href="<?= base_url('contact') ?>">
+  <link rel="canonical" href="<?= locale_url('contact') ?>">
   <meta property="og:title"       content="<?= esc($title) ?>">
   <meta property="og:description" content="<?= esc($metaDesc) ?>">
   <meta property="og:type"        content="website">
-  <meta property="og:url"         content="<?= base_url('contact') ?>">
+  <meta property="og:url"         content="<?= locale_url('contact') ?>">
+  <meta property="og:site_name"   content="AitsAI — Alin IT Services">
+<?= view('partials/og_image') ?>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --brand:      #1877f2;
-      --brand-dark: #1259c3;
+      --brand:      #2898D0;
+      --brand-dark: #1C6A92;
       --body-bg:    #f0f2f5;
       --white:      #ffffff;
       --text:       #111827;
@@ -73,7 +75,7 @@
     .field textarea { resize: vertical; min-height: 130px; }
     .btn-submit { width: 100%; background: var(--brand); color: #fff; border: none; border-radius: 8px; padding: 13px; font-size: 15px; font-weight: 700; font-family: 'DM Sans', sans-serif; cursor: pointer; transition: background .2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
     .btn-submit:hover { background: var(--brand-dark); }
-    .alert-success { background: #1877f2; border: none; color: #000; border-radius: 10px; padding: 12px 16px; font-size: 14px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+    .alert-success { background: #2898D0; border: none; color: #000; border-radius: 10px; padding: 12px 16px; font-size: 14px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
     .alert-error   { background: #dc2626; border: none; color: #fff; border-radius: 10px; padding: 12px 16px; font-size: 13px; margin-bottom: 20px; }
 
     /* ── Info sidebar ── */
@@ -109,6 +111,7 @@
       .form-card, .info-card { padding: 24px; }
     }
   </style>
+  <?= hreflang_tags() ?>
 </head>
 <body>
 
@@ -145,8 +148,13 @@
         </div>
       <?php endif; ?>
 
-      <form action="<?= base_url('contact') ?>" method="POST" novalidate>
+      <form action="<?= locale_url('contact') ?>" method="POST" id="contactForm" novalidate>
         <?= csrf_field() ?>
+        <input type="hidden" name="pow" id="contactPow" value="">
+        <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+          <label for="website">Website</label>
+          <input type="text" name="website" id="website" tabindex="-1" autocomplete="off">
+        </div>
 
         <div class="field">
           <label class="field-label" for="name">Full Name</label>
@@ -161,13 +169,11 @@
         </div>
 
         <div class="field">
-          <label class="field-label" for="product_id">Interested in (optional)</label>
-          <select id="product_id" name="product_id">
-            <option value="">— Select a product —</option>
-            <?php foreach ($products as $p): ?>
-              <option value="<?= esc($p['id']) ?>" <?= old('product_id') === $p['id'] ? 'selected' : '' ?>>
-                <?= esc($p['name']) ?> — $<?= number_format((float)($p['price'] ?? $p['base_price'] ?? 0), 0) ?>/mo
-              </option>
+          <label class="field-label" for="interest">Interested in (optional)</label>
+          <select id="interest" name="interest">
+            <option value="">— Select —</option>
+            <?php foreach (\App\Controllers\Contact::INTERESTS as $key => $label): ?>
+              <option value="<?= $key ?>" <?= old('interest') === $key ? 'selected' : '' ?>><?= esc($label) ?></option>
             <?php endforeach; ?>
           </select>
         </div>
@@ -183,10 +189,15 @@
           <textarea id="message" name="message" placeholder="Tell us more about your project or question..." required><?= old('message') ?></textarea>
         </div>
 
-        <button type="submit" class="btn-submit">
+        <button type="submit" class="btn-submit" id="contactSubmit">
           <i class="bi bi-send"></i> Send Message
         </button>
+        <div id="contactPowStatus" class="pow-status" style="margin-top:10px;font-size:12px;color:#6b7280;">
+          <?= lang('Landing.f_checking') ?>
+        </div>
       </form>
+      <style>.pow-status.ok { color:#16a34a !important; }</style>
+      <?= view('partials/pow_script', ['formId' => 'contactForm', 'fieldId' => 'contactPow', 'statusId' => 'contactPowStatus', 'buttonId' => 'contactSubmit']) ?>
     </div>
 
     <!-- Sidebar -->
@@ -199,7 +210,7 @@
           <div>
             <div class="info-label">Email</div>
             <div class="info-value">
-              <a href="mailto:customers@alinitservices.com">customers@alinitservices.com</a>
+              <a href="mailto:support@alinitservices.com">support@alinitservices.com</a>
             </div>
           </div>
         </div>
@@ -209,7 +220,7 @@
           <div>
             <div class="info-label">Website</div>
             <div class="info-value">
-              <a href="<?= base_url('/') ?>">alinitservices.com</a>
+              <a href="<?= locale_url() ?>">alinitservices.com</a>
             </div>
           </div>
         </div>
@@ -218,7 +229,7 @@
           <div class="info-icon"><i class="bi bi-clock-fill"></i></div>
           <div>
             <div class="info-label">Business Hours</div>
-            <div class="info-value">Mon – Fri, 9:00 – 18:00 EET</div>
+            <div class="info-value">Mon – Fri, 9:00 – 16:00 (UTC+2)</div>
           </div>
         </div>
 
@@ -242,13 +253,13 @@
 <footer class="site-footer">
   <p>
     © <?= date('Y') ?> AITS — Alin IT Services &nbsp;·&nbsp;
-    <a href="<?= base_url('products') ?>">Products</a> &nbsp;·&nbsp;
-    <a href="<?= base_url('why-us') ?>">Why Us</a> &nbsp;·&nbsp;
-    <a href="<?= base_url('contact') ?>">Contact</a> &nbsp;·&nbsp;
+    <a href="<?= locale_url('why-us') ?>">Why Us</a> &nbsp;·&nbsp;
+    <a href="<?= locale_url('contact') ?>">Contact</a> &nbsp;·&nbsp;
     <a href="<?= base_url('login') ?>">Sign In</a>
   </p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<?= view('partials/tracking', ['conversion' => session()->getFlashdata('contact_conv') ? 'contact' : null]) ?>
 </body>
 </html>

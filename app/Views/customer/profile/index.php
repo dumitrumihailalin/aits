@@ -8,7 +8,10 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
         body { background:#f0f2f5; }
-        #sidebar { width:250px;min-height:100vh;background:#1877f2;position:fixed;top:0;left:0;z-index:100; }
+        .btn-primary { --bs-btn-bg:#2898D0; --bs-btn-border-color:#2898D0; --bs-btn-hover-bg:#1C6A92; --bs-btn-hover-border-color:#1C6A92; --bs-btn-active-bg:#1C6A92; --bs-btn-active-border-color:#1C6A92; }
+        .text-primary { color:#2898D0 !important; }
+        .bg-primary { background-color:#2898D0 !important; }
+        #sidebar { width:250px;min-height:100vh;background:#2898D0;position:fixed;top:0;left:0;z-index:100; }
         #sidebar .brand { padding:20px 24px;border-bottom:1px solid rgba(255,255,255,.15); }
         #sidebar .brand span { font-size:20px;font-weight:700;color:#fff; }
         #sidebar .brand small { font-size:10px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px;display:block; }
@@ -23,7 +26,7 @@
         }
         #topbar { background:#fff;border-bottom:1px solid #e5eaf5;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:99; }
         .content { padding:28px; }
-        .avatar { width:36px;height:36px;background:#1877f2;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700;overflow:hidden; }
+        .avatar { width:36px;height:36px;background:#2898D0;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700;overflow:hidden; }
     </style>
 </head>
 <body>
@@ -41,7 +44,7 @@
         <div style="display:flex;align-items:center;gap:10px;">
             <div class="avatar">
                 <?php if (! empty(session()->get('logo'))): ?>
-                    <img src="<?= base_url('uploads/logos/' . session()->get('logo')) ?>"
+                    <img src="<?= base_url('public/uploads/logos/' . session()->get('logo')) ?>"
                          style="width:36px;height:36px;object-fit:cover;">
                 <?php else: ?>
                     <?= strtoupper(substr(session()->get('name') ?? 'C', 0, 1)) ?>
@@ -58,7 +61,7 @@
 
         <?php if (session()->getFlashdata('success')): ?>
             <div class="alert alert-dismissible fade show d-flex align-items-center gap-3 mb-4"
-                 style="background:#1877f2;border:none;border-radius:10px;color:#fff;font-size:14px;padding:14px 20px;">
+                 style="background:#2898D0;border:none;border-radius:10px;color:#fff;font-size:14px;padding:14px 20px;">
                 <i class="bi bi-check-circle-fill" style="font-size:18px;"></i>
                 <span><?= session()->getFlashdata('success') ?></span>
                 <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" style="filter:brightness(0) invert(1);"></button>
@@ -96,11 +99,11 @@
                                  style="width:80px;height:80px;border-radius:12px;overflow:hidden;border:2px solid #e5eaf5;flex-shrink:0;">
                                 <?php if (! empty($user['logo'])): ?>
                                     <img id="logoImg"
-                                         src="<?= base_url('uploads/logos/' . $user['logo']) ?>"
+                                         src="<?= base_url('public/uploads/logos/' . $user['logo']) ?>"
                                          style="width:100%;height:100%;object-fit:cover;">
                                 <?php else: ?>
                                     <div id="logoPlaceholder"
-                                         style="width:100%;height:100%;background:#1877f2;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;color:#fff;">
+                                         style="width:100%;height:100%;background:#2898D0;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;color:#fff;">
                                         <?= strtoupper(substr($user['name'], 0, 1)) ?>
                                     </div>
                                 <?php endif; ?>
@@ -221,6 +224,7 @@
                                 'fr' => '🇫🇷 Français',
                                 'bg' => '🇧🇬 Български',
                                 'de' => '🇩🇪 Deutsch',
+                                'ro' => '🇷🇴 Română',
                             ];
                             $savedLocale = $user['preferred_language'] ?? 'en';
                             ?>

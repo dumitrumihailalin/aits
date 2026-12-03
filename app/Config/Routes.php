@@ -2,11 +2,9 @@
 use CodeIgniter\Router\RouteCollection;
 /** @var RouteCollection $routes */
 
-// ── Language Switcher ────────────────────────────────────
-$routes->post('lang', static function (): \CodeIgniter\HTTP\RedirectResponse {
-    $locale    = service('request')->getPost('locale');
-    $supported = config('App')->supportedLocales;
-    if (in_array($locale, $supported, true)) {
+// ── Language Switcher (non-localized pages: login, dashboard, ...) ──
+$routes->get('lang/(:segment)', static function (string $locale): \CodeIgniter\HTTP\RedirectResponse {
+    if (in_array($locale, config('App')->supportedLocales, true)) {
         session()->set('locale', $locale);
         if (session()->get('isLoggedIn')) {
             model(\App\Models\UserModel::class)->update(
@@ -15,19 +13,45 @@ $routes->post('lang', static function (): \CodeIgniter\HTTP\RedirectResponse {
             );
         }
     }
-    $referer = service('request')->getServer('HTTP_REFERER');
-    return redirect()->to($referer ?: base_url('/'));
+    // Only same-site relative paths, no open redirects
+    $to = (string) service('request')->getGet('to');
+    if (! str_starts_with($to, '/') || str_starts_with($to, '//')) {
+        $to = '/';
+    }
+    return redirect()->to(base_url(ltrim($to, '/')));
 });
 
-// ── Public ──────────────────────────────────────────────
-$routes->get('/', 'Home::index');
-$routes->get('products',                                          'Products::index');
-$routes->get('products/(:segment)/features/(:segment)',           'Products::feature/$1/$2');
-$routes->get('products/(:segment)',                               'Products::show/$1');
-$routes->get('why-us',                      'WhyUs::index');
-$routes->get('about',                       'WhyUs::index');
-$routes->get('contact',                     'Contact::index');
-$routes->post('contact',                    'Contact::send');
+// ── Public (language in URL: /en, /ro/products, /de/contact ...) ──
+$routes->get('/', static fn () => redirect()->to(locale_url()));
+
+foreach (config('App')->supportedLocales as $locale) {
+    $routes->group($locale, static function ($routes) {
+        $routes->get('/',                                      'Home::index');
+        // The products/services listing page was removed → send visitors to the home page
+        $routes->get('products',                               static fn () => redirect()->to(locale_url(), 301));
+        $routes->get('products/(:segment)/features/(:segment)', 'Products::feature/$1/$2');
+        $routes->get('products/(:segment)',                    'Products::show/$1');
+        $routes->get('why-us',                                 'WhyUs::index');
+        $routes->get('about',                                  'WhyUs::index');
+        $routes->get('contact',                                'Contact::index');
+        $routes->post('contact',                               'Contact::send');
+        $routes->post('request',                               'Leads::store', ['filter' => 'csrf']);
+    });
+}
+
+// Anti-bot challenge for the landing page request form
+$routes->get('pow-challenge', 'Leads::challenge');
+
+// SEO: all public pages in all languages
+$routes->get('sitemap.xml', 'Sitemap::index');
+
+// Old URLs without language → 301 to the localized version (keeps SEO/backlinks)
+$legacyPublic = static fn () => redirect()->to(locale_url(uri_string()), 301);
+$routes->get('products',               static fn () => redirect()->to(locale_url(), 301)); // listing removed → home, one hop
+$routes->get('products/(:any)',        $legacyPublic);
+$routes->get('why-us',                 $legacyPublic);
+$routes->get('about',                  $legacyPublic);
+$routes->get('contact',                $legacyPublic);
 
 // ── Customer Auth ───────────────────────────────────────
 $routes->get('register',                    'Auth::register');
@@ -62,7 +86,7 @@ $routes->group('', ['filter' => 'auth'], function ($routes) {
     $routes->get('support',                 'Customer\Support::index');
     $routes->get('support/create',          'Customer\Support::create');
     $routes->post('support/store',          'Customer\Support::store');
-    $routes->get('support/(:num)',          'Customer\Support::show/$1');
+    $routes->get('support/(:segment)',      'Customer\Support::show/$1');
     $routes->post('support/reply/(:segment)', 'Customer\Support::reply/$1');
 
     // in customer protected group
@@ -100,12 +124,16 @@ $routes->group('admin', ['filter' => 'adminauth'], function ($routes) {
     $routes->post('profile',                    'Admin\Profile::update');
 
     // Products
-    $routes->get('products',                    'Admin\Products::index');
-    $routes->get('products/create',             'Admin\Products::create');
-    $routes->post('products/store',             'Admin\Products::store');
-    $routes->get('products/edit/(:segment)',        'Admin\Products::edit/$1');
-    $routes->post('products/update/(:segment)',     'Admin\Products::update/$1');
-    $routes->post('products/delete/(:segment)',     'Admin\Products::delete/$1');
+    $routes->get('products',                              'Admin\Products::index');
+    $routes->get('products/create',                       'Admin\Products::create');
+    $routes->post('products/store',                       'Admin\Products::store');
+    $routes->get('products/edit/(:segment)',              'Admin\Products::edit/$1');
+    $routes->post('products/update/(:segment)',           'Admin\Products::update/$1');
+    $routes->post('products/delete/(:segment)',           'Admin\Products::delete/$1');
+    // Product images
+    $routes->post('products/(:segment)/images/upload',   'Admin\Products::uploadImage/$1');
+    $routes->post('products/images/primary/(:num)',       'Admin\Products::setPrimary/$1');
+    $routes->post('products/images/delete/(:num)',        'Admin\Products::deleteImage/$1');
 
     // Features
     $routes->get('features',                        'Admin\Features::index');
@@ -115,6 +143,12 @@ $routes->group('admin', ['filter' => 'adminauth'], function ($routes) {
     $routes->post('features/update/(:segment)',      'Admin\Features::update/$1');
     $routes->post('features/delete/(:segment)',      'Admin\Features::delete/$1');
 
+    // Visits
+    $routes->get('visits',                      'Admin\Visits::index');
+    $routes->post('visits/delete-filtered',     'Admin\Visits::deleteFiltered');
+    $routes->post('visits/delete-visitor/(:segment)', 'Admin\Visits::deleteVisitor/$1');
+    $routes->post('visits/delete/(:num)',       'Admin\Visits::delete/$1');
+
     // Customers
     $routes->get('customers',                   'Admin\Customers::index');
     $routes->get('customers/(:segment)',        'Admin\Customers::show/$1');
@@ -123,6 +157,8 @@ $routes->group('admin', ['filter' => 'adminauth'], function ($routes) {
     $routes->get('invoices',                        'Admin\Invoices::index');
     $routes->get('invoices/create',                 'Admin\Invoices::create');
     $routes->post('invoices/store',                 'Admin\Invoices::store');
+    $routes->get('invoices/edit/(:segment)',        'Admin\Invoices::edit/$1');
+    $routes->post('invoices/update/(:segment)',     'Admin\Invoices::update/$1');
     $routes->get('invoices/(:segment)',             'Admin\Invoices::show/$1');
     $routes->post('invoices/paid/(:segment)',       'Admin\Invoices::markPaid/$1');
     $routes->post('invoices/unpaid/(:segment)',     'Admin\Invoices::markUnpaid/$1');
@@ -136,12 +172,35 @@ $routes->group('admin', ['filter' => 'adminauth'], function ($routes) {
     $routes->get('cart/checkout',               'Admin\Cart::checkout');
     $routes->post('cart/place-order',           'Admin\Cart::placeOrder');
 
+    // Requests from the landing page form
+    $routes->get('leads',                       'Admin\Leads::index');
+    $routes->get('leads/export',                'Admin\Leads::export');
+    $routes->get('leads/(:num)',                'Admin\Leads::show/$1');
+    $routes->post('leads/(:num)',               'Admin\Leads::update/$1');
+    $routes->post('leads/delete/(:num)',        'Admin\Leads::delete/$1');
+
+    // Messages from the contact page
+    $routes->get('messages',                    'Admin\Messages::index');
+    $routes->get('messages/(:num)',             'Admin\Messages::show/$1');
+    $routes->post('messages/(:num)/reply',      'Admin\Messages::reply/$1');
+    $routes->post('messages/(:num)/status',     'Admin\Messages::status/$1');
+    $routes->post('messages/delete/(:num)',     'Admin\Messages::delete/$1');
+
     // Support
     $routes->get('support',                     'Admin\Support::index');
-    $routes->get('support/(:num)',              'Admin\Support::show/$1');
-    $routes->post('support/reply/(:num)',       'Admin\Support::reply/$1');
-    $routes->post('support/status/(:num)',      'Admin\Support::updateStatus/$1');
-    $routes->post('support/close/(:num)',       'Admin\Support::close/$1');
+    $routes->get('support/(:segment)',              'Admin\Support::show/$1');
+    $routes->post('support/reply/(:segment)',       'Admin\Support::reply/$1');
+    $routes->post('support/status/(:segment)',      'Admin\Support::updateStatus/$1');
+    $routes->post('support/close/(:segment)',       'Admin\Support::close/$1');
+    $routes->post('support/delete/(:segment)',      'Admin\Support::delete/$1');
+
+    // Members (staff accounts) — admin only, see AdminFilter::MEMBER_AREAS
+    $routes->get('members',                     'Admin\Members::index');
+    $routes->get('members/create',              'Admin\Members::create');
+    $routes->post('members/store',              'Admin\Members::store');
+    $routes->get('members/edit/(:segment)',     'Admin\Members::edit/$1');
+    $routes->post('members/update/(:segment)',  'Admin\Members::update/$1');
+    $routes->post('members/delete/(:segment)',  'Admin\Members::delete/$1');
 
     // Maintenance
     $routes->get('maintenance',                 'Admin\Maintenance::index');

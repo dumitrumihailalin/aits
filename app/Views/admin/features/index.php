@@ -26,7 +26,7 @@
 
 <?php if (session()->getFlashdata('success')): ?>
   <div class="alert alert-dismissible fade show d-flex align-items-center gap-3 mb-4"
-       style="background:#1877f2;border:none;border-radius:10px;color:#fff;font-size:14px;padding:14px 20px;">
+       style="background:#2898D0;border:none;border-radius:10px;color:#fff;font-size:14px;padding:14px 20px;">
     <i class="bi bi-check-circle-fill" style="font-size:18px;"></i>
     <span><?= session()->getFlashdata('success') ?></span>
     <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" style="filter:brightness(0) invert(1);"></button>
@@ -115,7 +115,7 @@
         <?php foreach ($features as $f): ?>
         <tr>
           <td class="ps-4">
-            <span style="font-weight:600;color:#1877f2;"><?= esc($f['product_name'] ?? '—') ?></span>
+            <span style="font-weight:600;color:#2898D0;"><?= esc($f['product_name'] ?? '—') ?></span>
           </td>
           <td>
             <div style="font-weight:600;"><?= esc($f['name']) ?></div>
@@ -125,7 +125,7 @@
           </td>
           <td>
             <?php if ($f['price'] !== null && $f['price'] !== ''): ?>
-              <span style="font-weight:700;color:#1877f2;">$<?= number_format((float)$f['price'], 2) ?></span>
+              <span style="font-weight:700;color:#2898D0;">$<?= number_format((float)$f['price'], 2) ?></span>
             <?php else: ?>
               <span style="color:#9ca3af;">—</span>
             <?php endif; ?>

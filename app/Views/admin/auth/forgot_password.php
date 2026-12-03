@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --brand-accent: #4f8ef7;
+      --brand-accent: #2898D0;
       --body-bg:      #161d27;
       --card-bg:      #1a2233;
       --card-border:  rgba(255,255,255,.07);
@@ -71,7 +71,7 @@
     }
     input:focus {
       border-color: var(--brand-accent);
-      background: rgba(79,142,247,.06);
+      background: rgba(40,152,208,.06);
     }
     input::placeholder { color: var(--text-muted); }
     .btn-login {
@@ -81,7 +81,7 @@
       cursor: pointer; margin-top: 8px; transition: background .2s;
       display: flex; align-items: center; justify-content: center; gap: 8px;
     }
-    .btn-login:hover { background: #3d7de8; }
+    .btn-login:hover { background: #1C6A92; }
     .back-link {
       display: flex; align-items: center; gap: 6px; justify-content: center;
       margin-top: 20px; font-size: 13px; color: var(--text-muted);
@@ -95,7 +95,7 @@
       display: flex; align-items: center; gap: 8px;
     }
     .alert-success {
-      background: #1877f2; border: 1px solid rgba(255,255,255,.3);
+      background: #2898D0; border: 1px solid rgba(255,255,255,.3);
       color: #000; border-radius: 8px; padding: 10px 14px;
       font-size: 13px; margin-bottom: 20px;
       display: flex; align-items: center; gap: 8px;
@@ -106,11 +106,9 @@
 <div class="login-card">
 
   <div class="brand-row">
-    <div class="brand-icon"><i class="bi bi-cpu-fill"></i></div>
-    <div>
-      <div class="brand-name">AITS</div>
-      <div class="brand-sub">Alin IT Services</div>
-    </div>
+    <a href="<?= locale_url() ?>" style="display:block;text-decoration:none;">
+      <img src="<?= base_url('/public/assets/images/logo.png') ?>" alt="alin it SERVICES" style="height:56px;width:auto;object-fit:contain;display:block;margin:0 auto;">
+    </a>
   </div>
 
   <h1>Forgot Password</h1>

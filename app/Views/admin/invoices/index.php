@@ -26,7 +26,7 @@
 
 <?php if (session()->getFlashdata('success')): ?>
   <div class="alert alert-dismissible fade show d-flex align-items-center gap-3 mb-4"
-       style="background:#1877f2;border:none;border-radius:10px;color:#fff;font-size:14px;padding:14px 20px;">
+       style="background:#2898D0;border:none;border-radius:10px;color:#fff;font-size:14px;padding:14px 20px;">
     <i class="bi bi-check-circle-fill" style="font-size:18px;"></i>
     <span><?= session()->getFlashdata('success') ?></span>
     <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" style="filter:brightness(0) invert(1);"></button>
@@ -81,6 +81,7 @@
           <th>Amount</th>
           <th>Due Date</th>
           <th>Status</th>
+          <th>Created by</th>
           <th></th>
         </tr>
       </thead>
@@ -96,6 +97,7 @@
           <td style="font-weight:700;">$<?= number_format($invoice['amount'], 2) ?></td>
           <td style="font-size:13px;color:var(--text-muted);"><?= $invoice['due_date'] ? date('M d, Y', strtotime($invoice['due_date'])) : '—' ?></td>
           <td><span class="badge badge-<?= $invoice['status'] ?> rounded-pill px-3"><?= ucfirst($invoice['status']) ?></span></td>
+          <td style="font-size:13px;color:var(--text-muted);"><?= esc($invoice['member_name'] ?? '') ?: '—' ?></td>
           <td><a href="<?= base_url('admin/invoices/' . $invoice['id']) ?>" class="btn btn-sm btn-outline-primary">View</a></td>
         </tr>
         <?php endforeach; ?>

@@ -65,12 +65,13 @@ class Auth extends BaseController
         $db           = \Config\Database::connect();
         $customerRole = $db->table('roles')->where('slug', 'customer')->get()->getRow();
         if ($customerRole) {
-            $db->table('role_user')->insert([
-                'user_id'    => $userId,
-                'role_id'    => $customerRole->id,
-                'created_at' => date('Y-m-d H:i:s'),
-                'updated_at' => date('Y-m-d H:i:s'),
-            ]);
+            try {
+                \App\Libraries\RoleAssigner::assign($db, (string) $userId, (string) $customerRole->id);
+            } catch (\Throwable $e) {
+                // Don't leave a role-less account that blocks the email from re-registering
+                $this->userModel->delete($userId, true);
+                throw $e;
+            }
         }
 
         $this->sendVerificationEmail(
@@ -261,11 +262,18 @@ class Auth extends BaseController
             return redirect()->to(base_url('forgot-password'))->with('error', 'Reset link is invalid or expired.');
         }
 
-        $this->userModel->update($user['id'], [
+        $update = [
             'password'         => password_hash($this->request->getPost('password'), PASSWORD_BCRYPT),
             'reset_token'      => null,
             'reset_expires_at' => null,
-        ]);
+        ];
+        // The link arrived by email, so it also proves the address is real
+        // (accounts created from the landing page form start unverified).
+        if (empty($user['email_verified_at'])) {
+            $update['email_verified_at']  = date('Y-m-d H:i:s');
+            $update['verification_token'] = null;
+        }
+        $this->userModel->update($user['id'], $update);
 
         return redirect()->to(base_url('login'))->with('success', 'Password reset! You can now log in.');
     }
@@ -317,6 +325,8 @@ class Auth extends BaseController
     // ── Private: Reusable Email Template ─────────────────
     private function emailTemplate(string $heading, string $body, string $link, string $btnText, string $note): string
     {
+        $logoUrl = base_url('public/assets/images/logo.png');
+
         return "<!DOCTYPE html>
 <html lang='en'>
 <head><meta charset='UTF-8'></head>
@@ -324,24 +334,23 @@ class Auth extends BaseController
 <table width='100%' cellpadding='0' cellspacing='0' style='background:#f0f2f5;padding:40px 16px;'>
 <tr><td align='center'>
 <table width='100%' cellpadding='0' cellspacing='0' style='max-width:560px;'>
-    <tr><td style='background:#1877f2;border-radius:14px 14px 0 0;padding:24px 36px;'>
-        <span style='font-size:20px;font-weight:700;color:#fff;'>💻 AITS</span>
-        <span style='font-size:11px;color:rgba(255,255,255,.6);margin-left:8px;text-transform:uppercase;letter-spacing:1px;'>Alin IT Services</span>
+    <tr><td style='background:#2898D0;border-radius:14px 14px 0 0;padding:24px 36px;text-align:center;'>
+        <img src='{$logoUrl}' alt='AITS — Alin IT Services' style='height:48px;width:auto;display:inline-block;background:#fff;padding:8px 16px;border-radius:10px;'>
     </td></tr>
     <tr><td style='background:#fff;padding:40px 36px;border-left:1px solid #e5eaf5;border-right:1px solid #e5eaf5;'>
         <h1 style='margin:0 0 12px;font-size:22px;font-weight:700;color:#111827;'>{$heading}</h1>
         <p style='margin:0 0 28px;font-size:14px;color:#6b7280;line-height:1.7;'>{$body}</p>
         <div style='text-align:center;margin-bottom:28px;'>
-            <a href='{$link}' style='display:inline-block;background:#1877f2;color:#fff;text-decoration:none;padding:14px 36px;border-radius:8px;font-size:15px;font-weight:700;'>{$btnText}</a>
+            <a href='{$link}' style='display:inline-block;background:#2898D0;color:#fff;text-decoration:none;padding:14px 36px;border-radius:8px;font-size:15px;font-weight:700;'>{$btnText}</a>
         </div>
         <div style='background:#f8faff;border:1px solid #e5eaf5;border-radius:10px;padding:14px 18px;'>
             <p style='margin:0 0 4px;font-size:12px;color:#9ca3af;'>Or copy this link:</p>
-            <a href='{$link}' style='font-size:12px;color:#1877f2;word-break:break-all;'>{$link}</a>
+            <a href='{$link}' style='font-size:12px;color:#2898D0;word-break:break-all;'>{$link}</a>
         </div>
     </td></tr>
     <tr><td style='background:#f8faff;border:1px solid #e5eaf5;border-top:none;border-radius:0 0 14px 14px;padding:20px 36px;text-align:center;'>
         <p style='margin:0;font-size:12px;color:#9ca3af;'>{$note}<br>
-        &copy; " . date('Y') . " AITS — <a href='https://alinitservices.com' style='color:#1877f2;text-decoration:none;'>alinitservices.com</a></p>
+        &copy; " . date('Y') . " AITS — <a href='https://alinitservices.com' style='color:#2898D0;text-decoration:none;'>alinitservices.com</a></p>
     </td></tr>
 </table>
 </td></tr>

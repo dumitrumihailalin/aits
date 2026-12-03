@@ -48,7 +48,11 @@ if (getcwd() . DIRECTORY_SEPARATOR !== FCPATH) {
 
 // LOAD OUR PATHS CONFIG FILE
 // This is the line that might need to be changed, depending on your folder structure.
-require FCPATH . '../app/Config/Paths.php';
+// Auto-detect: production server path or local relative path
+$pathsFile = file_exists('/home/bhroxcam/alinitservices/app/Config/Paths.php')
+    ? '/home/bhroxcam/alinitservices/app/Config/Paths.php'
+    : FCPATH . '../app/Config/Paths.php';
+require $pathsFile;
 // ^^^ Change this line if you move your application folder
 
 $paths = new Paths();

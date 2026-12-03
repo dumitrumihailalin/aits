@@ -32,7 +32,7 @@
             align-items: center;
             gap: 6px;
         }
-        .btn-primary { background: #1877f2; color: #fff; }
+        .btn-primary { background: #2898D0; color: #fff; }
         .btn-secondary { background: #f3f4f6; color: #374151; border: 1px solid #d1d5db; }
 
         /* Invoice layout */
@@ -43,7 +43,7 @@
             background: #fff;
         }
         .invoice-header {
-            background: #1877f2;
+            background: #2898D0;
             color: #fff;
             padding: 32px 40px;
             display: flex;
@@ -123,7 +123,7 @@
             border-bottom: 1px solid #f3f4f6;
         }
         .totals-row.grand {
-            background: #1877f2;
+            background: #2898D0;
             color: #fff;
             padding: 10px 14px;
             border-radius: 8px;
@@ -196,7 +196,7 @@
         <!-- Blue header -->
         <div class="invoice-header">
             <div>
-                <div class="company-name">💻 AITS</div>
+                <img src="<?= base_url('/public/assets/images/logo.png') ?>" alt="AITS" style="height:60px;width:60px;object-fit:contain;display:block;margin-bottom:4px;">
                 <div class="company-sub">Alin IT Services<br>alinitservices.com<br>support@alinitservices.com</div>
             </div>
             <div class="invoice-title">

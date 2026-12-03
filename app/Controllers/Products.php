@@ -6,20 +6,10 @@ use App\Models\CartModel;
 use App\Models\InvoiceModel;
 use App\Models\ProductModel;
 use App\Models\ProductFeatureModel;
+use App\Models\ProductImageModel;
 
 class Products extends BaseController
 {
-    public function index()
-    {
-        $productModel = new ProductModel();
-        return view('products/index', [
-            'title'     => 'Our IT Services & Plans — Alin IT Services',
-            'metaDesc'  => 'Explore AITS cloud hosting, CRM, ERP and IT support plans. Transparent pricing, 24/7 support, 30-day money-back guarantee.',
-            'activeNav' => 'products',
-            'products'  => $productModel->getActive(),
-        ]);
-    }
-
     public function show(string $slugWithId)
     {
         $productModel = new ProductModel();
@@ -32,7 +22,7 @@ class Products extends BaseController
         // Canonical redirect: if URL slug doesn't end in -{id}, redirect to the canonical form.
         $canonical = ProductModel::urlSlug($product);
         if ($slugWithId !== $canonical) {
-            return redirect()->to(base_url('products/' . $canonical), 301);
+            return redirect()->to(locale_url('products/' . $canonical), 301);
         }
 
         $inCart           = false;
@@ -43,9 +33,12 @@ class Products extends BaseController
             $alreadyPurchased = (new InvoiceModel())->userHasProduct($userId, (string) $product['id']);
         }
 
+        $imageModel = new ProductImageModel();
+
         return view('products/show', [
-            'title'            => esc($product['name']) . ' — AITS',
+            'title'            => esc($product['name']) . ' — Alin IT Services',
             'product'          => $product,
+            'images'           => $imageModel->getByProduct($product['id']),
             'inCart'           => $inCart,
             'alreadyPurchased' => $alreadyPurchased,
         ]);
@@ -71,7 +64,7 @@ class Products extends BaseController
         }
 
         return view('products/feature', [
-            'title'   => esc($feature['name']) . ' — ' . esc($product['name']) . ' — AITS',
+            'title'   => esc($feature['name']) . ' — ' . esc($product['name']) . ' — Alin IT Services',
             'product' => $product,
             'feature' => $feature,
         ]);

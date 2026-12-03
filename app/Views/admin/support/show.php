@@ -7,7 +7,7 @@
 
 <style>
   .reply-bubble { border-radius:14px;padding:14px 18px;margin-bottom:16px;max-width:85%; }
-  .reply-customer { background:rgba(79,142,247,.12); }
+  .reply-customer { background:rgba(40,152,208,.12); }
   .reply-admin    { background:var(--card-bg);border:1px solid var(--card-border);margin-left:auto; }
   .reply-meta     { font-size:11px;color:var(--text-muted);margin-top:6px; }
   .badge-open        { background:#dbeafe;color:#1d4ed8; }
@@ -24,11 +24,14 @@
       <?= ucfirst(str_replace('_', ' ', $ticket['status'])) ?>
     </span>
   </div>
+  <button type="button" class="btn btn-sm btn-outline-danger js-delete ms-auto"
+          data-action="<?= base_url('admin/support/delete/' . $ticket['id']) ?>"
+          data-label="<?= esc('ticket #' . $ticket['id'] . ' — ' . $ticket['subject'], 'attr') ?>"><i class="bi bi-trash"></i> Delete</button>
 </div>
 
 <?php if (session()->getFlashdata('success')): ?>
   <div class="alert alert-dismissible fade show d-flex align-items-center gap-3 mb-4"
-       style="background:#1877f2;border:none;border-radius:10px;color:#fff;font-size:14px;padding:14px 20px;">
+       style="background:#2898D0;border:none;border-radius:10px;color:#fff;font-size:14px;padding:14px 20px;">
     <i class="bi bi-check-circle-fill" style="font-size:18px;"></i>
     <span><?= session()->getFlashdata('success') ?></span>
     <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" style="filter:brightness(0) invert(1);"></button>
@@ -43,7 +46,7 @@
         <h5 style="font-size:16px;font-weight:700;margin-bottom:8px;"><?= esc($ticket['subject']) ?></h5>
         <p style="font-size:14px;color:var(--text-muted);margin-bottom:0;"><?= nl2br(esc($ticket['description'])) ?></p>
         <?php if ($ticket['image_path']): ?>
-          <a href="<?= base_url('uploads/' . $ticket['image_path']) ?>" target="_blank" class="btn btn-sm btn-outline-secondary mt-3">
+          <a href="<?= base_url('public/uploads/' . $ticket['image_path']) ?>" target="_blank" class="btn btn-sm btn-outline-secondary mt-3">
             <i class="bi bi-paperclip"></i> View Attachment
           </a>
         <?php endif; ?>
@@ -122,7 +125,13 @@
       </div>
     </div>
 
+    <div class="mt-3">
+      <?= view('admin/partials/history', ['history' => $history ?? [], 'creator' => $creator ?? null, 'createdAt' => $ticket['created_at'] ?? null]) ?>
+    </div>
+
   </div>
 </div>
+
+<?= view('admin/partials/delete_confirm') ?>
 
 <?= $this->endSection() ?>

@@ -2,7 +2,7 @@
 
 return [
     'home'        => 'Startseite',
-    'products'    => 'Produkte',
+    'products'    => 'Dienstleistungen',
     'why_us'      => 'Warum Wir',
     'contact'     => 'Kontakt',
     'dashboard'   => 'Dashboard',

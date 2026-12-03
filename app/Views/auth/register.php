@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<?= service('request')->getLocale() ?>">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,15 +9,15 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --brand-accent: #1877f2;
+      --brand-accent: #2898D0;
       --body-bg:      #f0f2f5;
-      --card-bg:      #1877f2;
-      --card-border:  rgba(255,255,255,.15);
-      --text-primary: #ffffff;
-      --text-muted:   rgba(255,255,255,.7);
-      --input-bg:     rgba(255,255,255,.15);
-      --input-border: rgba(255,255,255,.2);
-      --input-focus:  rgba(255,255,255,.3);
+      --card-bg:      #ffffff;
+      --card-border:  #2898D0;
+      --text-primary: #111827;
+      --text-muted:   #6b7280;
+      --input-bg:     #f8faff;
+      --input-border: #e5eaf5;
+      --input-focus:  #e8f0fe;
     }
     *, *::before, *::after { box-sizing: border-box; }
     body {
@@ -34,7 +34,7 @@
       border-radius: 14px;
       padding: 40px 36px;
       width: 100%; max-width: 560px;
-      box-shadow: 0 8px 40px rgba(24,119,242,.25);
+      box-shadow: 0 8px 40px rgba(40,152,208,.25);
     }
     .brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
     .brand-icon {
@@ -45,65 +45,65 @@
     }
     .brand-name { font-size: 18px; font-weight: 600; color: #fff; }
     .brand-sub  { font-size: 11px; color: rgba(255,255,255,.6); letter-spacing: .8px; text-transform: uppercase; }
-    h1 { font-size: 20px; font-weight: 600; margin-bottom: 4px; color: #fff; }
-    p.sub { font-size: 13px; color: rgba(255,255,255,.7); margin-bottom: 24px; }
+    h1 { font-size: 20px; font-weight: 600; margin-bottom: 4px; color: #111827; }
+    p.sub { font-size: 13px; color: #6b7280; margin-bottom: 24px; }
     .section-label {
       font-size: 10px; font-weight: 600; letter-spacing: 1px;
-      text-transform: uppercase; color: rgba(255,255,255,.6);
+      text-transform: uppercase; color: #9ca3af;
       margin: 20px 0 14px; padding-bottom: 8px;
-      border-bottom: 1px solid rgba(255,255,255,.15);
+      border-bottom: 1px solid #e5eaf5;
     }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     label {
       display: block; font-size: 11px; font-weight: 600;
       text-transform: uppercase; letter-spacing: .5px;
-      color: rgba(255,255,255,.75); margin-bottom: 6px;
+      color: #6b7280; margin-bottom: 6px;
     }
     .field { margin-bottom: 16px; }
     .input-wrap { position: relative; }
     .input-wrap > i {
       position: absolute; left: 12px; top: 50%;
       transform: translateY(-50%);
-      color: rgba(255,255,255,.6); font-size: 15px; pointer-events: none;
+      color: #9ca3af; font-size: 15px; pointer-events: none;
       z-index: 1;
     }
     .toggle-pw {
       position: absolute; right: 10px; top: 50%;
       transform: translateY(-50%);
-      color: rgba(255,255,255,.6); font-size: 15px;
+      color: #9ca3af; font-size: 15px;
       cursor: pointer; background: none; border: none; padding: 4px;
       display: flex; align-items: center; justify-content: center;
       border-radius: 4px; z-index: 2;
       transition: color .2s;
     }
-    .toggle-pw:hover { color: #fff; }
+    .toggle-pw:hover { color: #2898D0; }
     input, select {
       width: 100%;
       background: var(--input-bg);
       border: 1px solid var(--input-border);
       border-radius: 8px;
       padding: 10px 40px 10px 38px;
-      color: #fff;
+      color: #111827;
       font-size: 14px; font-family: 'DM Sans', sans-serif;
       outline: none; transition: border-color .2s, background .2s;
     }
     select { padding-left: 38px; padding-right: 13px; cursor: pointer; }
-    select option { background: #1877f2; color: #fff; }
+    select option { background: #fff; color: #111827; }
     input:focus, select:focus {
-      border-color: rgba(255,255,255,.5);
+      border-color: #2898D0;
       background: var(--input-focus);
     }
-    input::placeholder { color: rgba(255,255,255,.45); }
+    input::placeholder { color: #9ca3af; }
     .btn-submit {
       width: 100%;
-      background: #fff;
-      color: #1877f2;
+      background: #2898D0;
+      color: #fff;
       border: none; border-radius: 8px; padding: 12px;
       font-size: 14px; font-weight: 700; font-family: 'DM Sans', sans-serif;
       cursor: pointer; margin-top: 8px; transition: background .2s, color .2s;
       display: flex; align-items: center; justify-content: center; gap: 8px;
     }
-    .btn-submit:hover { background: #e8f0fe; }
+    .btn-submit:hover { background: #1C6A92; }
     .alert-error {
       background: #dc2626; border: none;
       color: #fff; border-radius: 8px; padding: 10px 14px;
@@ -111,15 +111,15 @@
     }
     .alert-error strong { color: #fff; }
     .alert-error ul { margin: 6px 0 0 16px; padding: 0; }
-    .login-link { text-align: center; font-size: 13px; color: rgba(255,255,255,.7); margin-top: 20px; }
-    .login-link a { color: #fff; font-weight: 600; text-decoration: none; }
+    .login-link { text-align: center; font-size: 13px; color: #6b7280; margin-top: 20px; }
+    .login-link a { color: #2898D0; font-weight: 600; text-decoration: none; }
     .login-link a:hover { text-decoration: underline; }
     .strength-bar {
       height: 3px; border-radius: 3px; margin-top: 6px;
-      background: rgba(255,255,255,.15); overflow: hidden;
+      background: #e5eaf5; overflow: hidden;
     }
     .strength-fill { height: 100%; width: 0; border-radius: 3px; transition: width .3s, background .3s; }
-    .strength-label { font-size: 11px; color: rgba(255,255,255,.6); margin-top: 4px; min-height: 16px; }
+    .strength-label { font-size: 11px; color: #6b7280; margin-top: 4px; min-height: 16px; }
     @media (max-width: 480px) {
       .row-2 { grid-template-columns: 1fr; }
       .auth-card { padding: 28px 20px; }
@@ -130,11 +130,9 @@
 <div class="auth-card">
 
   <div class="brand-row">
-    <div class="brand-icon"><i class="bi bi-cpu-fill"></i></div>
-    <div>
-      <div class="brand-name">AITS</div>
-      <div class="brand-sub">Alin IT Services</div>
-    </div>
+    <a href="<?= locale_url() ?>" style="display:block;text-decoration:none;">
+      <img src="<?= base_url('/public/assets/images/logo.png') ?>" alt="alin it SERVICES" style="height:56px;width:auto;object-fit:contain;display:block;margin:0 auto;">
+    </a>
   </div>
 
   <h1>Create Account</h1>
@@ -318,7 +316,7 @@ document.getElementById('password').addEventListener('input', function () {
   const levels = [
     { w: '25%', bg: '#da3633', txt: 'Weak' },
     { w: '50%', bg: '#d29922', txt: 'Fair' },
-    { w: '75%', bg: '#4f8ef7', txt: 'Good' },
+    { w: '75%', bg: '#2898D0', txt: 'Good' },
     { w: '100%',bg: '#2ea043', txt: 'Strong' },
   ];
   const l = val.length ? levels[Math.max(0, score - 1)] : null;

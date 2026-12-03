@@ -8,15 +8,15 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    :root { --brand-accent: #1877f2; --body-bg: #f0f2f5; }
+    :root { --brand-accent: #2898D0; --body-bg: #f0f2f5; }
     *, *::before, *::after { box-sizing: border-box; }
     body {
       font-family: 'DM Sans', sans-serif; background: var(--body-bg);
       min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 32px 16px;
     }
     .auth-card {
-      background: #1877f2; border-radius: 14px; padding: 40px 36px;
-      width: 100%; max-width: 420px; box-shadow: 0 8px 40px rgba(24,119,242,.25);
+      background: #2898D0; border-radius: 14px; padding: 40px 36px;
+      width: 100%; max-width: 420px; box-shadow: 0 8px 40px rgba(40,152,208,.25);
     }
     .brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
     .brand-icon { width: 36px; height: 36px; background: rgba(255,255,255,.2); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #fff; }
@@ -33,7 +33,7 @@
     input { width: 100%; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.2); border-radius: 8px; padding: 10px 40px 10px 38px; color: #fff; font-size: 14px; font-family: 'DM Sans', sans-serif; outline: none; transition: border-color .2s; }
     input:focus { border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.25); }
     input::placeholder { color: rgba(255,255,255,.45); }
-    .btn-submit { width: 100%; background: #fff; color: #1877f2; border: none; border-radius: 8px; padding: 12px; font-size: 14px; font-weight: 700; font-family: 'DM Sans', sans-serif; cursor: pointer; margin-top: 8px; transition: background .2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn-submit { width: 100%; background: #fff; color: #2898D0; border: none; border-radius: 8px; padding: 12px; font-size: 14px; font-weight: 700; font-family: 'DM Sans', sans-serif; cursor: pointer; margin-top: 8px; transition: background .2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
     .btn-submit:hover { background: #e8f0fe; }
     .alert-error { background: #dc2626; border: none; color: #fff; border-radius: 8px; padding: 10px 14px; font-size: 13px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
     .strength-bar { height: 3px; border-radius: 3px; margin-top: 6px; background: rgba(255,255,255,.15); overflow: hidden; }
@@ -44,11 +44,9 @@
 <body>
 <div class="auth-card">
   <div class="brand-row">
-    <div class="brand-icon"><i class="bi bi-cpu-fill"></i></div>
-    <div>
-      <div class="brand-name">AITS</div>
-      <div class="brand-sub">Alin IT Services</div>
-    </div>
+    <a href="<?= locale_url() ?>" style="display:block;text-decoration:none;">
+      <img src="<?= base_url('/public/assets/images/logo.png') ?>" alt="alin it SERVICES" style="height:56px;width:auto;object-fit:contain;display:block;margin:0 auto;">
+    </a>
   </div>
 
   <h1>Reset Password</h1>

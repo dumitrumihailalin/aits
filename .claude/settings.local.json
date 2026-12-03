@@ -6,7 +6,8 @@
       "PowerShell(& \"C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe\" -u root \"-pAlin.Dumitru1987!\" alin_it_services -e \"SHOW TABLES LIKE 'migrations'\")",
       "Bash(dir \"c:\\\\projects\\\\alinitservices\\\\aits\\\\app\")",
       "Bash(php spark *)",
-      "PowerShell(& \"C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe\" -u root \"-pAlin.Dumitru1987!\" alin_it_services -e \"ALTER TABLE users ADD COLUMN preferred_language VARCHAR\\(5\\) NOT NULL DEFAULT 'en' AFTER city;\" 2>&1)"
+      "PowerShell(& \"C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe\" -u root \"-pAlin.Dumitru1987!\" alin_it_services -e \"ALTER TABLE users ADD COLUMN preferred_language VARCHAR\\(5\\) NOT NULL DEFAULT 'en' AFTER city;\" 2>&1)",
+      "Bash(php -r ' *)"
     ]
   }
 }

@@ -8,12 +8,15 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
         body { background: #f0f2f5; }
+        .btn-primary { --bs-btn-bg:#2898D0; --bs-btn-border-color:#2898D0; --bs-btn-hover-bg:#1C6A92; --bs-btn-hover-border-color:#1C6A92; --bs-btn-active-bg:#1C6A92; --bs-btn-active-border-color:#1C6A92; }
+        .text-primary { color:#2898D0 !important; }
+        .bg-primary { background-color:#2898D0 !important; }
 
         /* Sidebar */
         #sidebar {
             width: 250px;
             min-height: 100vh;
-            background: #1877f2;
+            background: #2898D0;
             position: fixed;
             top: 0; left: 0;
             z-index: 100;
@@ -85,7 +88,7 @@
         #topbar .avatar {
             width: 36px;
             height: 36px;
-            background: #1877f2;
+            background: #2898D0;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -244,7 +247,7 @@
                         <?php foreach ($activeProducts as $item): ?>
                         <div class="col-sm-6 col-lg-4">
                             <div style="border:1px solid #e5eaf5;border-radius:10px;padding:16px;display:flex;align-items:center;gap:14px;">
-                                <div style="width:42px;height:42px;min-width:42px;border-radius:10px;background:<?= esc($item['color'] ?? '#1877f2') ?>22;display:flex;align-items:center;justify-content:center;font-size:20px;color:<?= esc($item['color'] ?? '#1877f2') ?>;">
+                                <div style="width:42px;height:42px;min-width:42px;border-radius:10px;background:<?= esc($item['color'] ?? '#2898D0') ?>22;display:flex;align-items:center;justify-content:center;font-size:20px;color:<?= esc($item['color'] ?? '#2898D0') ?>;">
                                     <i class="bi <?= esc($item['icon'] ?? 'bi-box-seam') ?>"></i>
                                 </div>
                                 <div style="min-width:0;">

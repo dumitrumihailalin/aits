@@ -1,22 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<?= service('request')->getLocale() ?>">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title><?= esc($title) ?></title>
   <meta name="description" content="<?= esc($metaDesc) ?>">
-  <link rel="canonical" href="<?= base_url('why-us') ?>">
+  <link rel="canonical" href="<?= locale_url('why-us') ?>">
   <meta property="og:title"       content="<?= esc($title) ?>">
   <meta property="og:description" content="<?= esc($metaDesc) ?>">
   <meta property="og:type"        content="website">
-  <meta property="og:url"         content="<?= base_url('why-us') ?>">
+  <meta property="og:url"         content="<?= locale_url('why-us') ?>">
+  <meta property="og:site_name"   content="AitsAI — Alin IT Services">
+<?= view('partials/og_image') ?>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --brand:      #1877f2;
-      --brand-dark: #1259c3;
+      --brand:      #2898D0;
+      --brand-dark: #1C6A92;
       --body-bg:    #f0f2f5;
       --white:      #ffffff;
       --text:       #111827;
@@ -112,6 +114,7 @@
       .section { padding: 48px 16px; }
     }
   </style>
+  <?= hreflang_tags() ?>
 </head>
 <body>
 
@@ -226,7 +229,7 @@
       <a href="<?= base_url('register') ?>" class="btn-hero-primary">
         <i class="bi bi-building-check"></i> Get Started Free
       </a>
-      <a href="<?= base_url('contact') ?>" class="btn-hero-secondary">
+      <a href="<?= locale_url('contact') ?>" class="btn-hero-secondary">
         <i class="bi bi-chat-dots"></i> Talk to Us
       </a>
     </div>
@@ -236,13 +239,13 @@
 <footer class="site-footer">
   <p>
     © <?= date('Y') ?> AITS — Alin IT Services &nbsp;·&nbsp;
-    <a href="<?= base_url('products') ?>">Products</a> &nbsp;·&nbsp;
-    <a href="<?= base_url('why-us') ?>">Why Us</a> &nbsp;·&nbsp;
-    <a href="<?= base_url('contact') ?>">Contact</a> &nbsp;·&nbsp;
+    <a href="<?= locale_url('why-us') ?>">Why Us</a> &nbsp;·&nbsp;
+    <a href="<?= locale_url('contact') ?>">Contact</a> &nbsp;·&nbsp;
     <a href="<?= base_url('login') ?>">Sign In</a>
   </p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<?= view('partials/tracking') ?>
 </body>
 </html>

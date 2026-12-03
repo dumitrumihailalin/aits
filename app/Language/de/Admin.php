@@ -3,6 +3,7 @@
 return [
     // Brand
     'panel_name'           => 'Admin-Panel',
+    'panel_role_member'    => 'Mitglied',
     'panel_role'           => 'Administrator',
 
     // Section labels
@@ -17,8 +18,12 @@ return [
     'nav_features'         => 'Funktionen',
     'nav_customers'        => 'Kunden',
     'nav_invoices'         => 'Rechnungen',
+    'nav_messages'         => 'Nachrichten',
+    'nav_leads'            => 'Anfragen',
     'nav_support'          => 'Support-Tickets',
+    'nav_visits'           => 'Besuche',
     'nav_profile'          => 'Profil',
+    'nav_members'          => 'Mitglieder',
     'nav_settings'         => 'Einstellungen',
     'nav_logout'           => 'Abmelden',
 

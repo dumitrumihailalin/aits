@@ -2,7 +2,7 @@
 
 return [
     'home'        => 'Ana Sayfa',
-    'products'    => 'Ürünler',
+    'products'    => 'Hizmetler',
     'why_us'      => 'Neden Biz',
     'contact'     => 'İletişim',
     'dashboard'   => 'Panel',

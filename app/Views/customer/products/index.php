@@ -8,9 +8,12 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
         body { background: #f0f2f5; }
+        .btn-primary { --bs-btn-bg:#2898D0; --bs-btn-border-color:#2898D0; --bs-btn-hover-bg:#1C6A92; --bs-btn-hover-border-color:#1C6A92; --bs-btn-active-bg:#1C6A92; --bs-btn-active-border-color:#1C6A92; }
+        .text-primary { color:#2898D0 !important; }
+        .bg-primary { background-color:#2898D0 !important; }
 
         #sidebar {
-            width: 250px; min-height: 100vh; background: #1877f2;
+            width: 250px; min-height: 100vh; background: #2898D0;
             position: fixed; top: 0; left: 0; z-index: 100; transition: all 0.3s;
         }
         #sidebar .sidebar-brand { padding: 20px 24px; border-bottom: 1px solid rgba(255,255,255,.15); }
@@ -28,7 +31,7 @@
             position: sticky; top: 0; z-index: 99;
         }
         #topbar .page-title { font-size: 16px; font-weight: 600; color: #111827; margin: 0; }
-        #topbar .avatar { width: 36px; height: 36px; background: #1877f2; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; font-weight: 700; }
+        #topbar .avatar { width: 36px; height: 36px; background: #2898D0; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; font-weight: 700; }
 
         .content { padding: 28px; flex: 1; }
 
@@ -37,8 +40,8 @@
             padding: 24px; cursor: pointer; transition: border-color .15s, box-shadow .15s;
             position: relative;
         }
-        .product-card:hover { border-color: #93c5fd; box-shadow: 0 4px 16px rgba(24,119,242,.08); }
-        .product-card.selected { border-color: #1877f2; box-shadow: 0 4px 16px rgba(24,119,242,.15); }
+        .product-card:hover { border-color: #93c5fd; box-shadow: 0 4px 16px rgba(40,152,208,.08); }
+        .product-card.selected { border-color: #2898D0; box-shadow: 0 4px 16px rgba(40,152,208,.15); }
         .product-card.locked { opacity: .75; cursor: default; }
 
         .product-icon {
@@ -48,12 +51,12 @@
         }
         .product-name  { font-size: 16px; font-weight: 700; color: #111827; margin-bottom: 4px; }
         .product-desc  { font-size: 13px; color: #6b7280; line-height: 1.5; margin-bottom: 16px; }
-        .product-price { font-size: 22px; font-weight: 700; color: #1877f2; }
+        .product-price { font-size: 22px; font-weight: 700; color: #2898D0; }
         .product-price small { font-size: 13px; font-weight: 400; color: #6b7280; }
 
         .card-checkbox {
             position: absolute; top: 18px; right: 18px;
-            width: 22px; height: 22px; accent-color: #1877f2; cursor: pointer;
+            width: 22px; height: 22px; accent-color: #2898D0; cursor: pointer;
         }
         .active-badge {
             display: inline-block; font-size: 11px; font-weight: 600;
@@ -145,7 +148,7 @@
                             <input type="hidden" name="products[]" value="<?= esc($p['id']) ?>">
                         <?php endif; ?>
 
-                        <div class="product-icon" style="background:<?= esc($p['color'] ?? '#1877f2') ?>">
+                        <div class="product-icon" style="background:<?= esc($p['color'] ?? '#2898D0') ?>">
                             <i class="bi <?= esc($p['icon'] ?? 'bi-box-seam') ?>"></i>
                         </div>
                         <div class="product-name"><?= esc($p['name']) ?></div>

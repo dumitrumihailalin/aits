@@ -15,11 +15,11 @@ class ProductModel extends Model
     protected $useTimestamps      = true;
 
     protected $allowedFields = [
-        'id', 'name', 'slug', 'description', 'short_description',
+        'id', 'name', 'slug', 'type', 'description', 'short_description',
         'base_price', 'price', 'price_label',
         'icon', 'color', 'youtube_url',
         'is_featured', 'is_active', 'sort_order',
-        'quantity_available', 'sku', 'user_id',
+        'quantity_available', 'sku', 'user_id', 'member_id',
     ];
     protected $createdField  = 'created_at';
     protected $updatedField  = 'updated_at';
@@ -37,6 +37,16 @@ class ProductModel extends Model
     public function getActive(): array
     {
         $products = $this->where('is_active', 1)
+                         ->orderBy('sort_order', 'ASC')
+                         ->findAll();
+
+        return $this->attachFeatures($products);
+    }
+
+    public function getActiveByType(string $type): array
+    {
+        $products = $this->where('is_active', 1)
+                         ->where('type', $type)
                          ->orderBy('sort_order', 'ASC')
                          ->findAll();
 

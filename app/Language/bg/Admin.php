@@ -3,6 +3,7 @@
 return [
     // Brand
     'panel_name'           => 'Административен Панел',
+    'panel_role_member'    => 'Член',
     'panel_role'           => 'Администратор',
 
     // Section labels
@@ -17,8 +18,12 @@ return [
     'nav_features'         => 'Функции',
     'nav_customers'        => 'Клиенти',
     'nav_invoices'         => 'Фактури',
+    'nav_messages'         => 'Съобщения',
+    'nav_leads'            => 'Запитвания',
     'nav_support'          => 'Заявки за Поддръжка',
+    'nav_visits'           => 'Посещения',
     'nav_profile'          => 'Профил',
+    'nav_members'          => 'Членове',
     'nav_settings'         => 'Настройки',
     'nav_logout'           => 'Изход',
 

@@ -117,7 +117,7 @@
               <div style="font-size:12px;color:var(--text-muted);"><?= esc($inv['company_name']) ?></div>
             <?php endif; ?>
           </td>
-          <td style="font-weight:700;color:#1877f2;">$<?= number_format($inv['amount'], 2) ?></td>
+          <td style="font-weight:700;color:#2898D0;">$<?= number_format($inv['amount'], 2) ?></td>
           <td>
             <?php if ($inv['due_date']): ?>
               <span style="<?= $overdue ? 'color:#dc2626;font-weight:600;' : 'color:var(--text-muted);' ?>">

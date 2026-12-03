@@ -8,7 +8,10 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
         body{background:#f0f2f5;}
-        #sidebar{width:250px;min-height:100vh;background:#1877f2;position:fixed;top:0;left:0;z-index:100;transition:left .3s;}
+        .btn-primary { --bs-btn-bg:#2898D0; --bs-btn-border-color:#2898D0; --bs-btn-hover-bg:#1C6A92; --bs-btn-hover-border-color:#1C6A92; --bs-btn-active-bg:#1C6A92; --bs-btn-active-border-color:#1C6A92; }
+        .text-primary { color:#2898D0 !important; }
+        .bg-primary { background-color:#2898D0 !important; }
+        #sidebar{width:250px;min-height:100vh;background:#2898D0;position:fixed;top:0;left:0;z-index:100;transition:left .3s;}
         #sidebar .brand{padding:20px 24px;border-bottom:1px solid rgba(255,255,255,.15);}
         #sidebar .brand span{font-size:20px;font-weight:700;color:#fff;}
         #sidebar .brand small{font-size:10px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px;display:block;}
@@ -29,10 +32,10 @@
         .pay-modal .subtitle{font-size:13px;color:#6b7280;margin-bottom:24px;}
         .form-label-sm{font-size:12px;font-weight:600;color:#374151;margin-bottom:4px;display:block;}
         .pay-input{width:100%;padding:10px 14px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;color:#111827;outline:none;transition:border-color .2s;}
-        .pay-input:focus{border-color:#1877f2;box-shadow:0 0 0 3px rgba(24,119,242,.15);}
+        .pay-input:focus{border-color:#2898D0;box-shadow:0 0 0 3px rgba(40,152,208,.15);}
         .pay-input::placeholder{color:#9ca3af;}
         .card-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-        .btn-pay{width:100%;padding:12px;background:#1877f2;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s;margin-top:20px;}
+        .btn-pay{width:100%;padding:12px;background:#2898D0;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s;margin-top:20px;}
         .btn-pay:hover{background:#1462c8;}
         .btn-pay:disabled{background:#93c5fd;cursor:not-allowed;}
         .secure-note{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:#9ca3af;margin-top:12px;}
@@ -80,7 +83,7 @@
                     <!-- Header -->
                     <div class="d-flex justify-content-between align-items-start mb-4">
                         <div>
-                            <h2 style="font-size:24px;font-weight:800;color:#1877f2;">💻 AITS</h2>
+                            <img src="<?= base_url('/public/assets/images/logo.png') ?>" alt="alin it SERVICES" style="height:44px;width:auto;object-fit:contain;display:block;margin-bottom:4px;">
                             <p style="font-size:13px;color:#6b7280;margin:0;">Alin IT Services<br>alinitservices.com</p>
                         </div>
                         <div class="text-end">
@@ -156,7 +159,7 @@
                     <?php endif; ?>
 
                     <!-- Total -->
-                    <div style="background:#1877f2;border-radius:10px;padding:16px 24px;">
+                    <div style="background:#2898D0;border-radius:10px;padding:16px 24px;">
                         <div class="d-flex justify-content-between align-items-center">
                             <span style="color:rgba(255,255,255,.8);font-size:14px;"><?= lang('Customer.invoice_total_due') ?></span>
                             <span style="color:#fff;font-size:24px;font-weight:800;">$<?= number_format($invoice['total_amount'] ?? $invoice['amount'], 2) ?></span>

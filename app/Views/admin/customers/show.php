@@ -6,7 +6,7 @@
 <?= $this->section('content') ?>
 
 <style>
-  .avatar-lg { width:64px;height:64px;border-radius:50%;background:#1877f2;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700; }
+  .avatar-lg { width:64px;height:64px;border-radius:50%;background:#2898D0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700; }
   .badge-paid        { background:#d1fae5;color:#065f46; }
   .badge-unpaid      { background:#fee2e2;color:#991b1b; }
   .badge-open        { background:#dbeafe;color:#1d4ed8; }
@@ -67,7 +67,7 @@
         </div>
         <div class="d-flex justify-content-between">
           <span style="font-size:14px;color:var(--text-muted);">Open Tickets</span>
-          <span style="font-weight:700;color:#1877f2;"><?= count(array_filter($tickets, fn($t) => $t['status'] === 'open')) ?></span>
+          <span style="font-weight:700;color:#2898D0;"><?= count(array_filter($tickets, fn($t) => $t['status'] === 'open')) ?></span>
         </div>
       </div>
     </div>
@@ -94,7 +94,7 @@
             <?php foreach ($invoices as $invoice): ?>
             <tr>
               <td style="font-weight:600;"><?= esc($invoice['invoice_number']) ?></td>
-              <td style="font-weight:700;color:#1877f2;">$<?= number_format($invoice['amount'], 2) ?></td>
+              <td style="font-weight:700;color:#2898D0;">$<?= number_format($invoice['amount'], 2) ?></td>
               <td style="color:var(--text-muted);"><?= $invoice['due_date'] ? date('M d, Y', strtotime($invoice['due_date'])) : '—' ?></td>
               <td><span class="badge badge-<?= $invoice['status'] ?> rounded-pill px-2"><?= ucfirst($invoice['status']) ?></span></td>
               <td><a href="<?= base_url('admin/invoices/' . $invoice['id']) ?>" class="btn btn-sm btn-outline-primary py-0">View</a></td>

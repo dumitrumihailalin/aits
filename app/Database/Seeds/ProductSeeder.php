@@ -17,7 +17,7 @@ class ProductSeeder extends Seeder
                 'price'             => 49.99,
                 'price_label'       => 'month',
                 'icon'              => 'bi-rocket-takeoff-fill',
-                'color'             => '#1877f2',
+                'color'             => '#4f46e5',
                 'is_active'         => 1,
                 'is_featured'       => 1,
                 'sort_order'        => 1,

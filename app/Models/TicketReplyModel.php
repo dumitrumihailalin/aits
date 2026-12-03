@@ -5,6 +5,10 @@ use CodeIgniter\Model;
 
 class TicketReplyModel extends Model
 {
+    use \App\Models\Traits\TextUuidKey;
+
+    protected $beforeInsert = ['injectUuid'];
+
     protected $table         = 'ticket_replies';
     protected $primaryKey    = 'id';
     protected $returnType    = 'array';

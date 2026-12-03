@@ -30,7 +30,7 @@
 
 <?php if (session()->getFlashdata('success')): ?>
   <div class="alert alert-dismissible fade show d-flex align-items-center gap-3 mb-4"
-       style="background:#1877f2;border:none;border-radius:10px;color:#fff;font-size:14px;padding:14px 20px;">
+       style="background:#2898D0;border:none;border-radius:10px;color:#fff;font-size:14px;padding:14px 20px;">
     <i class="bi bi-check-circle-fill" style="font-size:18px;"></i>
     <span><?= session()->getFlashdata('success') ?></span>
     <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" style="filter:brightness(0) invert(1);"></button>
@@ -81,7 +81,10 @@
           <td><span class="badge badge-<?= $ticket['priority'] ?> rounded-pill px-3"><?= ucfirst($ticket['priority']) ?></span></td>
           <td><span class="badge badge-<?= $ticket['status'] ?> rounded-pill px-3"><?= ucfirst(str_replace('_', ' ', $ticket['status'])) ?></span></td>
           <td style="font-size:13px;color:var(--text-muted);"><?= date('M d, Y', strtotime($ticket['created_at'])) ?></td>
-          <td><a href="<?= base_url('admin/support/' . $ticket['id']) ?>" class="btn btn-sm btn-outline-primary">View</a></td>
+          <td class="pe-3" style="white-space:nowrap;"><a href="<?= base_url('admin/support/' . $ticket['id']) ?>" class="btn btn-sm btn-outline-primary">View</a>
+            <button type="button" class="btn btn-sm btn-outline-danger js-delete" title="Delete"
+                    data-action="<?= base_url('admin/support/delete/' . $ticket['id']) ?>"
+                    data-label="<?= esc('ticket #' . $ticket['id'] . ' — ' . $ticket['subject'], 'attr') ?>"><i class="bi bi-trash"></i></button></td>
         </tr>
         <?php endforeach; ?>
       </tbody>
@@ -89,5 +92,7 @@
     <?php endif; ?>
   </div>
 </div>
+
+<?= view('admin/partials/delete_confirm') ?>
 
 <?= $this->endSection() ?>

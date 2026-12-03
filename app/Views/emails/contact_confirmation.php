@@ -14,12 +14,8 @@
 
         <!-- Header -->
         <tr>
-          <td style="background:#1877f2;border-radius:16px 16px 0 0;padding:32px 40px;text-align:center;">
-            <div style="display:inline-flex;align-items:center;gap:12px;text-decoration:none;">
-              <span style="display:inline-block;width:40px;height:40px;background:rgba(255,255,255,.2);border-radius:10px;line-height:40px;text-align:center;font-size:20px;">💻</span>
-              <span style="font-size:22px;font-weight:700;color:#fff;letter-spacing:-.3px;">AITS</span>
-            </div>
-            <p style="margin:8px 0 0;font-size:12px;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:1px;">Alin IT Services</p>
+          <td style="background:#2898D0;border-radius:16px 16px 0 0;padding:32px 40px;text-align:center;">
+            <img src="<?= base_url('public/assets/images/logo.png') ?>" alt="AITS — Alin IT Services" style="height:48px;width:auto;display:inline-block;background:#fff;padding:8px 16px;border-radius:10px;">
           </td>
         </tr>
 
@@ -37,12 +33,12 @@
             <!-- Selected product highlight -->
             <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:32px;">
               <tr>
-                <td style="background:#eff6ff;border:2px solid #1877f2;border-radius:14px;padding:28px 28px 24px;">
-                  <p style="margin:0 0 16px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#1877f2;">You enquired about</p>
+                <td style="background:#eff6ff;border:2px solid #2898D0;border-radius:14px;padding:28px 28px 24px;">
+                  <p style="margin:0 0 16px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#2898D0;">You enquired about</p>
                   <table width="100%" cellpadding="0" cellspacing="0">
                     <tr>
                       <td style="vertical-align:middle;padding-right:16px;width:52px;">
-                        <div style="width:52px;height:52px;border-radius:13px;background:<?= esc($selectedProduct['color'] ?? '#1877f2') ?>;display:flex;align-items:center;justify-content:center;font-size:24px;text-align:center;line-height:52px;">
+                        <div style="width:52px;height:52px;border-radius:13px;background:<?= esc($selectedProduct['color'] ?? '#2898D0') ?>;display:flex;align-items:center;justify-content:center;font-size:24px;text-align:center;line-height:52px;">
                           <?php
                             $icon = $selectedProduct['icon'] ?? 'bi-box-seam';
                             $icon = str_replace('bi-', '', $icon);
@@ -57,7 +53,7 @@
                         <?php endif; ?>
                       </td>
                       <td style="vertical-align:middle;text-align:right;white-space:nowrap;padding-left:16px;">
-                        <div style="font-size:22px;font-weight:800;color:#1877f2;">
+                        <div style="font-size:22px;font-weight:800;color:#2898D0;">
                           $<?= number_format((float)($selectedProduct['price'] ?? $selectedProduct['base_price'] ?? 0), 0) ?>
                         </div>
                         <div style="font-size:12px;color:#9ca3af;">/ <?= esc($selectedProduct['price_label'] ?? 'month') ?></div>
@@ -65,8 +61,8 @@
                     </tr>
                   </table>
                   <div style="margin-top:20px;">
-                    <a href="<?= base_url('products/' . esc($selectedProduct['slug'])) ?>"
-                       style="display:inline-block;background:#1877f2;color:#fff;font-size:14px;font-weight:700;padding:11px 24px;border-radius:8px;text-decoration:none;">
+                    <a href="<?= locale_url('products/' . esc($selectedProduct['slug'])) ?>"
+                       style="display:inline-block;background:#2898D0;color:#fff;font-size:14px;font-weight:700;padding:11px 24px;border-radius:8px;text-decoration:none;">
                       View Product Details →
                     </a>
                   </div>
@@ -88,7 +84,7 @@
                   <table width="100%" cellpadding="0" cellspacing="0">
                     <tr>
                       <td style="vertical-align:middle;width:42px;padding-right:14px;">
-                        <div style="width:42px;height:42px;border-radius:10px;background:<?= esc($product['color'] ?? '#1877f2') ?>22;text-align:center;line-height:42px;font-size:18px;">
+                        <div style="width:42px;height:42px;border-radius:10px;background:<?= esc($product['color'] ?? '#2898D0') ?>22;text-align:center;line-height:42px;font-size:18px;">
                           📦
                         </div>
                       </td>
@@ -99,11 +95,11 @@
                         <?php endif; ?>
                       </td>
                       <td style="vertical-align:middle;text-align:right;white-space:nowrap;padding-left:12px;">
-                        <div style="font-size:15px;font-weight:700;color:#1877f2;">
+                        <div style="font-size:15px;font-weight:700;color:#2898D0;">
                           $<?= number_format((float)($product['price'] ?? $product['base_price'] ?? 0), 0) ?>/mo
                         </div>
-                        <a href="<?= base_url('products/' . esc($product['slug'])) ?>"
-                           style="font-size:12px;color:#1877f2;text-decoration:none;font-weight:600;">
+                        <a href="<?= locale_url('products/' . esc($product['slug'])) ?>"
+                           style="font-size:12px;color:#2898D0;text-decoration:none;font-weight:600;">
                           Learn more →
                         </a>
                       </td>
@@ -115,7 +111,7 @@
             <?php endforeach; ?>
 
             <div style="margin-top:24px;text-align:center;">
-              <a href="<?= base_url('products') ?>"
+              <a href="<?= locale_url() ?>#products"
                  style="display:inline-block;background:#f0f2f5;color:#374151;font-size:14px;font-weight:600;padding:11px 28px;border-radius:8px;text-decoration:none;border:1px solid #e5eaf5;">
                 Browse All Products
               </a>
@@ -137,11 +133,11 @@
           <td style="background:#ffffff;border-radius:0 0 16px 16px;padding:24px 40px;text-align:center;">
             <p style="margin:0 0 6px;font-size:13px;color:#9ca3af;">
               Questions? Reply to this email or contact us at
-              <a href="mailto:support@alinitservices.com" style="color:#1877f2;text-decoration:none;">support@alinitservices.com</a>
+              <a href="mailto:support@alinitservices.com" style="color:#2898D0;text-decoration:none;">support@alinitservices.com</a>
             </p>
             <p style="margin:0;font-size:12px;color:#d1d5db;">
               © <?= date('Y') ?> Alin IT Services &nbsp;·&nbsp;
-              <a href="<?= base_url('/') ?>" style="color:#9ca3af;text-decoration:none;">alinitservices.com</a>
+              <a href="<?= locale_url() ?>" style="color:#9ca3af;text-decoration:none;">alinitservices.com</a>
             </p>
           </td>
         </tr>

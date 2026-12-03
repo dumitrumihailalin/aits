@@ -179,7 +179,10 @@ class Cart extends BaseController
         // Build description from cart items
         $desc = implode(', ', array_column($cart, 'product_name'));
 
-        $invoiceId = $this->invoiceModel->insert([
+        $invoiceId = \Ramsey\Uuid\Uuid::uuid4()->toString();
+        $this->invoiceModel->insert([
+            'id'             => $invoiceId,
+            'member_id'      => \App\Libraries\Activity::currentMemberId(),
             'user_id'        => $userId,
             'invoice_number' => $number,
             'amount'         => $total,
@@ -191,7 +194,13 @@ class Cart extends BaseController
         ]);
 
         // Insert line items
-        $this->itemModel->insertItems((int) $invoiceId, $cart);
+        $this->itemModel->insertItems($invoiceId, $cart);
+
+        \App\Libraries\Activity::log('invoice', $invoiceId, 'created', [
+            'invoice_number' => [null, $number],
+            'amount'         => [null, $total],
+            'items'          => $desc,
+        ]);
 
         // Get customer info for email
         $customer = $this->userModel->find($userId);
@@ -215,14 +224,14 @@ class Cart extends BaseController
             $productRows .= "
             <div style='background:#f8faff;border:1px solid #e5eaf5;border-radius:12px;padding:20px 24px;margin-bottom:16px;'>
               <div style='display:flex;align-items:center;gap:12px;margin-bottom:8px;'>
-                <div style='width:42px;height:42px;background:" . esc($item['color'] ?? '#1877f2') . ";border-radius:10px;display:inline-block;text-align:center;line-height:42px;font-size:18px;color:#fff;flex-shrink:0;'>
+                <div style='width:42px;height:42px;background:" . esc($item['color'] ?? '#2898D0') . ";border-radius:10px;display:inline-block;text-align:center;line-height:42px;font-size:18px;color:#fff;flex-shrink:0;'>
                   <i class=\"" . esc($item['icon'] ?? 'bi-box') . "\"></i>
                 </div>
                 <div style='flex:1;'>
                   <div style='font-size:15px;font-weight:600;color:#111827;'>" . esc($item['product_name']) . "</div>
                   <div style='font-size:12px;color:#6b7280;margin-top:2px;'>Qty: " . (int) $item['quantity'] . " &times; \$" . number_format($item['unit_price'], 2) . " / " . esc($item['price_label'] ?? 'month') . "</div>
                 </div>
-                <div style='font-size:16px;font-weight:700;color:#1877f2;'>\$" . number_format($item['total_price'], 2) . "</div>
+                <div style='font-size:16px;font-weight:700;color:#2898D0;'>\$" . number_format($item['total_price'], 2) . "</div>
               </div>
               " . ($item['description'] ? "<div style='font-size:12px;color:#6b7280;border-top:1px solid #e5eaf5;padding-top:8px;'>" . esc($item['description']) . "</div>" : '') . "
             </div>";
@@ -235,6 +244,7 @@ class Cart extends BaseController
         $formattedDate   = date('M d, Y');
         $dashboardUrl    = base_url('invoices');
         $year            = date('Y');
+        $logoUrl         = base_url('public/assets/images/logo.png');
 
         $html = "
 <!DOCTYPE html>
@@ -252,12 +262,11 @@ class Cart extends BaseController
 
           <!-- Header -->
           <tr>
-            <td style='background:#1877f2;border-radius:14px 14px 0 0;padding:28px 36px;'>
+            <td style='background:#2898D0;border-radius:14px 14px 0 0;padding:28px 36px;'>
               <table width='100%' cellpadding='0' cellspacing='0'>
                 <tr>
                   <td>
-                    <span style='font-size:20px;font-weight:700;color:#fff;'>&#x1F4BB; AITS</span>
-                    <span style='font-size:11px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px;margin-left:8px;'>Alin IT Services</span>
+                    <img src='{$logoUrl}' alt='AITS — Alin IT Services' style='height:48px;width:auto;display:inline-block;background:#fff;padding:8px 16px;border-radius:10px;'>
                   </td>
                   <td align='right'>
                     <span style='background:rgba(255,255,255,.15);color:#fff;font-size:12px;padding:4px 12px;border-radius:20px;'>Order Confirmation</span>
@@ -302,7 +311,7 @@ class Cart extends BaseController
               {$productRows}
 
               <!-- Total -->
-              <div style='background:#1877f2;border-radius:10px;padding:16px 24px;margin-top:8px;'>
+              <div style='background:#2898D0;border-radius:10px;padding:16px 24px;margin-top:8px;'>
                 <table width='100%' cellpadding='0' cellspacing='0'>
                   <tr>
                     <td style='color:rgba(255,255,255,.8);font-size:14px;'>Total Amount Due</td>
@@ -320,7 +329,7 @@ class Cart extends BaseController
                 You can view and manage your invoice from your customer dashboard.
               </p>
               <a href='{$dashboardUrl}'
-                 style='display:inline-block;background:#1877f2;color:#fff;text-decoration:none;padding:12px 32px;border-radius:8px;font-size:14px;font-weight:700;'>
+                 style='display:inline-block;background:#2898D0;color:#fff;text-decoration:none;padding:12px 32px;border-radius:8px;font-size:14px;font-weight:700;'>
                 View Invoice &#8594;
               </a>
             </td>
@@ -333,9 +342,9 @@ class Cart extends BaseController
                 &copy; {$year} AITS &mdash; Alin IT Services. All rights reserved.
               </p>
               <p style='margin:0;font-size:12px;color:#9ca3af;'>
-                <a href='https://alinitservices.com' style='color:#1877f2;text-decoration:none;'>alinitservices.com</a>
+                <a href='https://alinitservices.com' style='color:#2898D0;text-decoration:none;'>alinitservices.com</a>
                 &nbsp;&middot;&nbsp;
-                <a href='" . base_url('support') . "' style='color:#1877f2;text-decoration:none;'>Support</a>
+                <a href='" . base_url('support') . "' style='color:#2898D0;text-decoration:none;'>Support</a>
               </p>
             </td>
           </tr>

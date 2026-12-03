@@ -3,6 +3,7 @@
 return [
     // Brand
     'panel_name'           => 'Πάνελ Διαχειριστή',
+    'panel_role_member'    => 'Μέλος',
     'panel_role'           => 'Διαχειριστής',
 
     // Section labels
@@ -17,8 +18,12 @@ return [
     'nav_features'         => 'Χαρακτηριστικά',
     'nav_customers'        => 'Πελάτες',
     'nav_invoices'         => 'Τιμολόγια',
+    'nav_messages'         => 'Μηνύματα',
+    'nav_leads'            => 'Αιτήματα',
     'nav_support'          => 'Αιτήματα Υποστήριξης',
+    'nav_visits'           => 'Επισκέψεις',
     'nav_profile'          => 'Προφίλ',
+    'nav_members'          => 'Μέλη',
     'nav_settings'         => 'Ρυθμίσεις',
     'nav_logout'           => 'Αποσύνδεση',
 

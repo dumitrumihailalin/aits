@@ -53,7 +53,7 @@ class CreateProductsTable extends Migration
                 'type'       => 'VARCHAR',
                 'constraint' => 20,
                 'null'       => true,
-                'default'    => '#1877f2',
+                'default'    => '#4f46e5',
             ],
             'youtube_url' => [
                 'type'       => 'VARCHAR',

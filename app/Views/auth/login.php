@@ -9,15 +9,15 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --brand-accent: #1877f2;
+      --brand-accent: #2898D0;
       --body-bg:      #f0f2f5;
-      --card-bg:      #1877f2;
-      --card-border:  rgba(255,255,255,.15);
-      --text-primary: #ffffff;
-      --text-muted:   rgba(255,255,255,.7);
-      --input-bg:     rgba(255,255,255,.15);
-      --input-border: rgba(255,255,255,.2);
-      --input-focus:  rgba(255,255,255,.3);
+      --card-bg:      #ffffff;
+      --card-border:  #2898D0;
+      --text-primary: #111827;
+      --text-muted:   #6b7280;
+      --input-bg:     #f8faff;
+      --input-border: #e5eaf5;
+      --input-focus:  #e8f0fe;
     }
     *, *::before, *::after { box-sizing: border-box; }
     body {
@@ -34,7 +34,7 @@
       border-radius: 14px;
       padding: 40px 36px;
       width: 100%; max-width: 420px;
-      box-shadow: 0 8px 40px rgba(24,119,242,.25);
+      box-shadow: 0 8px 40px rgba(40,152,208,.25);
     }
     .brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
     .brand-icon {
@@ -45,53 +45,53 @@
     }
     .brand-name { font-size: 18px; font-weight: 600; color: #fff; }
     .brand-sub  { font-size: 11px; color: rgba(255,255,255,.6); letter-spacing: .8px; text-transform: uppercase; }
-    h1 { font-size: 20px; font-weight: 600; margin-bottom: 4px; color: #fff; }
-    p.sub { font-size: 13px; color: rgba(255,255,255,.7); margin-bottom: 24px; }
+    h1 { font-size: 20px; font-weight: 600; margin-bottom: 4px; color: #111827; }
+    p.sub { font-size: 13px; color: #6b7280; margin-bottom: 24px; }
     label {
       display: block; font-size: 11px; font-weight: 600;
       text-transform: uppercase; letter-spacing: .5px;
-      color: rgba(255,255,255,.75); margin-bottom: 6px;
+      color: #6b7280; margin-bottom: 6px;
     }
     .field { margin-bottom: 16px; }
     .input-wrap { position: relative; }
     .input-wrap > i {
       position: absolute; left: 12px; top: 50%;
       transform: translateY(-50%);
-      color: rgba(255,255,255,.6); font-size: 15px;
+      color: #9ca3af; font-size: 15px;
       pointer-events: none; z-index: 1;
     }
     .toggle-pw {
       position: absolute; right: 10px; top: 50%;
       transform: translateY(-50%);
-      color: rgba(255,255,255,.6); font-size: 15px;
+      color: #9ca3af; font-size: 15px;
       cursor: pointer; background: none; border: none; padding: 4px;
       display: flex; align-items: center; justify-content: center;
       border-radius: 4px; z-index: 2; transition: color .2s;
     }
-    .toggle-pw:hover { color: #fff; }
+    .toggle-pw:hover { color: #2898D0; }
     input {
       width: 100%;
       background: var(--input-bg);
       border: 1px solid var(--input-border);
       border-radius: 8px;
       padding: 10px 40px 10px 38px;
-      color: #fff;
+      color: #111827;
       font-size: 14px; font-family: 'DM Sans', sans-serif;
       outline: none; transition: border-color .2s, background .2s;
     }
     input:focus {
-      border-color: rgba(255,255,255,.5);
+      border-color: #2898D0;
       background: var(--input-focus);
     }
-    input::placeholder { color: rgba(255,255,255,.45); }
+    input::placeholder { color: #9ca3af; }
     .btn-submit {
-      width: 100%; background: #fff; color: #1877f2;
+      width: 100%; background: #2898D0; color: #fff;
       border: none; border-radius: 8px; padding: 12px;
       font-size: 14px; font-weight: 700; font-family: 'DM Sans', sans-serif;
       cursor: pointer; margin-top: 8px; transition: background .2s;
       display: flex; align-items: center; justify-content: center; gap: 8px;
     }
-    .btn-submit:hover { background: #e8f0fe; }
+    .btn-submit:hover { background: #1C6A92; }
     .alert-error {
       background: #dc2626; border: none;
       color: #fff; border-radius: 8px; padding: 10px 14px;
@@ -99,31 +99,31 @@
       display: flex; align-items: flex-start; gap: 8px;
     }
     .alert-success {
-      background: #1877f2; border: 1px solid rgba(255,255,255,.3);
+      background: #2898D0; border: 1px solid rgba(255,255,255,.3);
       color: #000; border-radius: 8px; padding: 10px 14px;
       font-size: 13px; margin-bottom: 16px;
       display: flex; align-items: center; gap: 8px;
     }
     .forgot-link {
       display: block; text-align: right;
-      font-size: 12px; color: rgba(255,255,255,.7);
+      font-size: 12px; color: #6b7280;
       text-decoration: none; margin-top: 6px; transition: color .2s;
     }
-    .forgot-link:hover { color: #fff; }
+    .forgot-link:hover { color: #2898D0; }
     .divider {
       display: flex; align-items: center; gap: 12px;
-      margin: 20px 0; color: rgba(255,255,255,.5); font-size: 12px;
+      margin: 20px 0; color: #9ca3af; font-size: 12px;
     }
     .divider::before, .divider::after {
       content: ''; flex: 1; height: 1px;
-      background: rgba(255,255,255,.15);
+      background: #e5eaf5;
     }
     .register-link {
       text-align: center; font-size: 13px;
-      color: rgba(255,255,255,.7); margin-top: 4px;
+      color: #6b7280; margin-top: 4px;
     }
     .register-link a {
-      color: #fff; font-weight: 600;
+      color: #2898D0; font-weight: 600;
       text-decoration: none;
     }
     .register-link a:hover { text-decoration: underline; }
@@ -131,13 +131,9 @@
 </head>
 <body>
 <div class="auth-card">
-  <a href="<?= base_url() ?>" style="text-decoration:none">
+  <a href="<?= locale_url() ?>" style="text-decoration:none">
   <div class="brand-row">
-    <div class="brand-icon"><i class="bi bi-cpu-fill"></i></div>
-    <div>
-      <div class="brand-name">AITS</div>
-      <div class="brand-sub">Alin IT Services</div>
-    </div>
+    <img src="<?= base_url('/public/assets/images/logo.png') ?>" alt="Logo" style="height:50px;margin-right:8px;">
   </div>
   </a>
 

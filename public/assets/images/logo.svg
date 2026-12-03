@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 130" role="img" aria-labelledby="alinitTitle">
+  <title id="alinitTitle">alin it SERVICES</title>
+  <defs>
+    <linearGradient id="alinitSignalGradient" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#1C6A92" />
+      <stop offset="1" stop-color="#73BCE0" />
+    </linearGradient>
+  </defs>
+
+  <text x="0" y="70" font-family="'DM Sans', Arial, sans-serif" font-weight="800" font-size="58" fill="#111827">alin</text>
+
+  <g transform="translate(146,8)">
+    <path d="M8 56 A50 50 0 0 1 72 6" fill="none" stroke="url(#alinitSignalGradient)" stroke-width="10" stroke-linecap="round" />
+    <path d="M8 56 A31 31 0 0 1 53 25" fill="none" stroke="url(#alinitSignalGradient)" stroke-width="10" stroke-linecap="round" opacity="0.85" />
+    <circle cx="11" cy="59" r="7.5" fill="url(#alinitSignalGradient)" />
+  </g>
+
+  <text x="228" y="70" font-family="'DM Sans', Arial, sans-serif" font-weight="800" font-size="58" fill="#2898D0">it</text>
+
+  <text x="0" y="112" font-family="'DM Sans', Arial, sans-serif" font-weight="700" font-size="23" letter-spacing="6" fill="#2898D0">SERVICES</text>
+</svg>

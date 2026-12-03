@@ -8,7 +8,10 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
         body { background: #f0f2f5; }
-        #sidebar { width:250px;min-height:100vh;background:#1877f2;position:fixed;top:0;left:0;z-index:100;transition:left .3s; }
+        .btn-primary { --bs-btn-bg:#2898D0; --bs-btn-border-color:#2898D0; --bs-btn-hover-bg:#1C6A92; --bs-btn-hover-border-color:#1C6A92; --bs-btn-active-bg:#1C6A92; --bs-btn-active-border-color:#1C6A92; }
+        .text-primary { color:#2898D0 !important; }
+        .bg-primary { background-color:#2898D0 !important; }
+        #sidebar { width:250px;min-height:100vh;background:#2898D0;position:fixed;top:0;left:0;z-index:100;transition:left .3s; }
         #sidebar .brand { padding:20px 24px;border-bottom:1px solid rgba(255,255,255,.15); }
         #sidebar .brand span { font-size:20px;font-weight:700;color:#fff; }
         #sidebar .brand small { font-size:10px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px;display:block; }
@@ -35,7 +38,7 @@
         </div>
         <div class="d-flex align-items-center gap-3">
             <a href="<?= base_url('cart') ?>" class="position-relative text-decoration-none" title="My Basket">
-                <i class="bi bi-basket2" style="font-size:20px;color:#1877f2;"></i>
+                <i class="bi bi-basket2" style="font-size:20px;color:#2898D0;"></i>
                 <?php if ($cartCount > 0): ?>
                     <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:10px;"><?= $cartCount ?></span>
                 <?php endif; ?>
@@ -60,7 +63,7 @@
                 <h2 style="font-size:18px;font-weight:700;color:#111827;margin:0;"><?= lang('Customer.page_basket') ?></h2>
                 <p style="font-size:14px;color:#6b7280;margin:0;"><?= lang('Customer.basket_review') ?></p>
             </div>
-            <a href="<?= base_url('/') ?>#products" class="btn btn-outline-primary btn-sm">
+            <a href="<?= locale_url() ?>#products" class="btn btn-outline-primary btn-sm">
                 <i class="bi bi-plus-circle me-1"></i> <?= lang('Customer.basket_add_more') ?>
             </a>
         </div>
@@ -70,7 +73,7 @@
                 <i class="bi bi-basket2" style="font-size:48px;color:#d1d5db;display:block;margin-bottom:16px;"></i>
                 <p style="font-size:16px;font-weight:600;color:#374151;"><?= lang('Customer.basket_empty') ?></p>
                 <p style="font-size:14px;color:#6b7280;margin-bottom:24px;"><?= lang('Customer.basket_empty_hint') ?></p>
-                <a href="<?= base_url('/') ?>#products" class="btn btn-primary"><?= lang('Customer.basket_browse') ?></a>
+                <a href="<?= locale_url() ?>#products" class="btn btn-primary"><?= lang('Customer.basket_browse') ?></a>
             </div>
         <?php else: ?>
 
@@ -79,7 +82,7 @@
 
                     <?php foreach ($items as $item): ?>
                     <div class="product-row">
-                        <div class="product-icon-sm" style="background:<?= esc($item['color'] ?: '#1877f2') ?>">
+                        <div class="product-icon-sm" style="background:<?= esc($item['color'] ?: '#2898D0') ?>">
                             <i class="<?= esc($item['icon'] ?: 'bi-box-seam') ?>"></i>
                         </div>
                         <div style="flex:1;">
@@ -88,7 +91,7 @@
                                 <div style="font-size:13px;color:#6b7280;"><?= esc($item['short_description']) ?></div>
                             <?php endif; ?>
                         </div>
-                        <div style="font-size:18px;font-weight:700;color:#1877f2;white-space:nowrap;">
+                        <div style="font-size:18px;font-weight:700;color:#2898D0;white-space:nowrap;">
                             $<?= number_format($item['price'], 2) ?><span style="font-size:12px;color:#6b7280;font-weight:400;">/mo</span>
                         </div>
                         <form action="<?= base_url('cart/remove/' . $item['product_id']) ?>" method="POST" class="ms-3">
@@ -115,7 +118,7 @@
                         <hr style="border-color:#e5eaf5;">
                         <div class="d-flex justify-content-between mb-4" style="font-size:16px;font-weight:700;color:#111827;">
                             <span><?= lang('Customer.invoice_col_line_total') ?></span>
-                            <span style="color:#1877f2;">$<?= number_format($total, 2) ?></span>
+                            <span style="color:#2898D0;">$<?= number_format($total, 2) ?></span>
                         </div>
 
                         <form action="<?= base_url('cart/checkout') ?>" method="POST">

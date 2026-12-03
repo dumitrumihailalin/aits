@@ -2,6 +2,7 @@
 namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
+use App\Libraries\Activity;
 use App\Models\SupportTicketModel;
 use App\Models\TicketReplyModel;
 use App\Models\UserModel;
@@ -26,6 +27,8 @@ class Support extends BaseController
     // ── List all tickets with status filter ───────────────
     public function index()
     {
+        $this->ticketModel->repairEmptyIds();
+
         $status = $this->request->getGet('status') ?? 'all';
 
         $builder = $this->db->table('support_tickets')
@@ -57,7 +60,7 @@ class Support extends BaseController
     }
 
     // ── View single ticket ────────────────────────────────
-    public function show(int $id)
+    public function show(string $id)
     {
         $ticket = $this->db->table('support_tickets')
             ->select('support_tickets.*, users.name as user_name, users.email as user_email, users.company_name, users.notify_ticket_updates')
@@ -74,15 +77,23 @@ class Support extends BaseController
             $this->ticketModel->update($id, ['is_read' => 1]);
         }
 
+        $history = Activity::history('ticket', $id);
+        $handler = ! empty($ticket['member_id'])
+            ? $this->db->table('users')->select('name')->where('id', $ticket['member_id'])->get()->getRow()
+            : null;
+
         return view('admin/support/show', [
             'title'   => 'Ticket #' . $id,
             'ticket'  => $ticket,
             'replies' => $this->replyModel->getByTicket($id),
+            'history' => $history,
+            // Tickets are opened by customers; the "member" is whoever handles it first
+            'creator' => $ticket['user_name'] . ' (customer)' . ($handler ? ' · handled by ' . $handler->name : ''),
         ]);
     }
 
     // ── Reply to ticket ───────────────────────────────────
-    public function reply(int $id)
+    public function reply(string $id)
     {
         if (! $this->validate(['message' => 'required|min_length[3]'])) {
             return redirect()->back()->with('errors', $this->validator->getErrors());
@@ -102,6 +113,9 @@ class Support extends BaseController
         ]);
 
         $this->ticketModel->update($id, ['status' => 'in_progress']);
+        $this->track($id, 'reply', [
+            'message' => mb_substr((string) $this->request->getPost('message'), 0, 200),
+        ] + ($ticket && $ticket['status'] !== 'in_progress' ? ['status' => [$ticket['status'], 'in_progress']] : []));
 
         // Send email if customer opted in
         if ($ticket && $ticket['notify_ticket_updates']) {
@@ -119,7 +133,7 @@ class Support extends BaseController
     }
 
     // ── Update status ─────────────────────────────────────
-    public function updateStatus(int $id)
+    public function updateStatus(string $id)
     {
         $status  = $this->request->getPost('status');
         $allowed = ['open', 'in_progress', 'resolved', 'closed'];
@@ -135,6 +149,7 @@ class Support extends BaseController
             ->first();
 
         $this->ticketModel->update($id, ['status' => $status]);
+        $this->track($id, 'status', ['status' => [$ticket['status'] ?? null, $status]]);
 
         // Send email if customer opted in
         if ($ticket && $ticket['notify_ticket_updates']) {
@@ -152,7 +167,7 @@ class Support extends BaseController
     }
 
     // ── Close ticket ──────────────────────────────────────
-    public function close(int $id)
+    public function close(string $id)
     {
         $ticket = $this->ticketModel
             ->select('support_tickets.*, users.name as user_name, users.email as user_email, users.notify_ticket_updates')
@@ -161,6 +176,7 @@ class Support extends BaseController
             ->first();
 
         $this->ticketModel->update($id, ['status' => 'closed']);
+        $this->track($id, 'closed', ['status' => [$ticket['status'] ?? null, 'closed']]);
 
         if ($ticket && $ticket['notify_ticket_updates']) {
             $this->sendTicketEmail(
@@ -176,12 +192,34 @@ class Support extends BaseController
         return redirect()->to(base_url('admin/support/' . $id))->with('success', 'Ticket closed.');
     }
 
+    // ── Delete ticket (soft: hidden everywhere via deleted_at) ──
+    public function delete(string $id)
+    {
+        $this->db->table('support_tickets')
+            ->where('id', $id)
+            ->update(['deleted_at' => date('Y-m-d H:i:s')]);
+        $this->track($id, 'deleted');
+
+        return redirect()->to(base_url('admin/support'))->with('success', 'Ticket deleted.');
+    }
+
+    /** Log the action and make the acting member the ticket's handler if it has none yet. */
+    private function track(string $id, string $action, array $changes = []): void
+    {
+        Activity::log('ticket', $id, $action, $changes);
+
+        $this->db->table('support_tickets')
+            ->where('id', $id)
+            ->where('member_id', null)
+            ->update(['member_id' => Activity::currentMemberId()]);
+    }
+
     // ── Private: send ticket notification email ───────────
     private function sendTicketEmail(
         string $email,
         string $name,
         string $subject,
-        int    $ticketId,
+        string $ticketId,
         string $heading,
         string $message
     ): void {
@@ -191,6 +229,7 @@ class Support extends BaseController
             $svc = \Config\Services::email();
             $svc->setTo($email);
             $svc->setSubject($heading . ' — AITS');
+            $logoUrl = base_url('public/assets/images/logo.png');
             $svc->setMessage("<!DOCTYPE html>
 <html lang='en'>
 <head><meta charset='UTF-8'></head>
@@ -199,9 +238,8 @@ class Support extends BaseController
 <tr><td align='center'>
 <table width='100%' cellpadding='0' cellspacing='0' style='max-width:560px;'>
 
-    <tr><td style='background:#1877f2;border-radius:14px 14px 0 0;padding:24px 36px;'>
-        <span style='font-size:20px;font-weight:700;color:#fff;'>💻 AITS</span>
-        <span style='font-size:11px;color:rgba(255,255,255,.6);margin-left:8px;text-transform:uppercase;letter-spacing:1px;'>Alin IT Services</span>
+    <tr><td style='background:#2898D0;border-radius:14px 14px 0 0;padding:24px 36px;text-align:center;'>
+        <img src='{$logoUrl}' alt='AITS — Alin IT Services' style='height:48px;width:auto;display:inline-block;background:#fff;padding:8px 16px;border-radius:10px;'>
     </td></tr>
 
     <tr><td style='background:#fff;padding:36px;border-left:1px solid #e5eaf5;border-right:1px solid #e5eaf5;'>
@@ -214,7 +252,7 @@ class Support extends BaseController
         </div>
 
         <div style='text-align:center;'>
-            <a href='{$link}' style='display:inline-block;background:#1877f2;color:#fff;text-decoration:none;padding:12px 32px;border-radius:8px;font-size:14px;font-weight:700;'>
+            <a href='{$link}' style='display:inline-block;background:#2898D0;color:#fff;text-decoration:none;padding:12px 32px;border-radius:8px;font-size:14px;font-weight:700;'>
                 View Ticket →
             </a>
         </div>
@@ -223,8 +261,8 @@ class Support extends BaseController
     <tr><td style='background:#f8faff;border:1px solid #e5eaf5;border-top:none;border-radius:0 0 14px 14px;padding:20px 36px;text-align:center;'>
         <p style='margin:0;font-size:12px;color:#9ca3af;'>
             You received this because you have ticket notifications enabled.<br>
-            You can disable this in your <a href='" . base_url('profile') . "' style='color:#1877f2;'>profile settings</a>.<br>
-            &copy; " . date('Y') . " AITS — <a href='https://alinitservices.com' style='color:#1877f2;text-decoration:none;'>alinitservices.com</a>
+            You can disable this in your <a href='" . base_url('profile') . "' style='color:#2898D0;'>profile settings</a>.<br>
+            &copy; " . date('Y') . " AITS — <a href='https://alinitservices.com' style='color:#2898D0;text-decoration:none;'>alinitservices.com</a>
         </p>
     </td></tr>
 

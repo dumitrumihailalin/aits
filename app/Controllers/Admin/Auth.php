@@ -20,7 +20,7 @@ class Auth extends BaseController
     // ── Login ────────────────────────────────────────────
     public function login()
     {
-        if (session()->get('isLoggedIn') && session()->get('role') === 'admin') {
+        if (session()->get('isLoggedIn') && in_array(session()->get('role'), ['admin', 'member'], true)) {
             return redirect()->to(base_url('admin/dashboard'));
         }
         return view('admin/auth/login', ['title' => 'Admin Login']);
@@ -48,13 +48,20 @@ class Auth extends BaseController
             return redirect()->back()->with('error', 'Invalid email or password.')->withInput();
         }
 
-        if (empty($user['role']) || $user['role'] !== 'admin') {
+        if (empty($user['role']) || ! in_array($user['role'], ['admin', 'member'], true)) {
             return redirect()->back()->with('error', 'Access denied. Not an admin.')->withInput();
         }
 
+        if (isset($user['is_active']) && ! (int) $user['is_active']) {
+            return redirect()->back()->with('error', 'This account has been deactivated.')->withInput();
+        }
+
+        session()->regenerate();
         session()->set([
             'isLoggedIn' => true,
-            'role'       => 'admin',
+            'role'       => $user['role'],
+            'admin_id'   => $user['id'],
+            'admin_name' => $user['name'],
             'user_id'    => $user['id'],
             'name'       => $user['name'],
             'email'      => $user['email'],
@@ -85,7 +92,7 @@ class Auth extends BaseController
         // Use RBAC join instead of role column
         $user = $this->userModel->findByEmailWithRole($this->request->getPost('email'));
 
-        if ($user && $user['role'] === 'admin') {
+        if ($user && in_array($user['role'], ['admin', 'member'], true)) {
             $token = bin2hex(random_bytes(32));
             $this->userModel->update($user['id'], [
                 'reset_token'      => $token,
@@ -149,6 +156,7 @@ class Auth extends BaseController
             $svc = \Config\Services::email();
             $svc->setTo($email);
             $svc->setSubject('Admin password reset — AITS');
+            $logoUrl = base_url('public/assets/images/logo.png');
             $svc->setMessage("<!DOCTYPE html>
 <html lang='en'>
 <head><meta charset='UTF-8'></head>
@@ -156,9 +164,8 @@ class Auth extends BaseController
 <table width='100%' cellpadding='0' cellspacing='0' style='background:#f0f2f5;padding:40px 16px;'>
 <tr><td align='center'>
 <table width='100%' cellpadding='0' cellspacing='0' style='max-width:560px;'>
-    <tr><td style='background:#111827;border-radius:14px 14px 0 0;padding:24px 36px;'>
-        <span style='font-size:20px;font-weight:700;color:#fff;'>💻 AITS</span>
-        <span style='font-size:11px;color:rgba(255,255,255,.4);margin-left:8px;text-transform:uppercase;letter-spacing:1px;'>Admin Panel</span>
+    <tr><td style='background:#111827;border-radius:14px 14px 0 0;padding:24px 36px;text-align:center;'>
+        <img src='{$logoUrl}' alt='AITS — Alin IT Services' style='height:48px;width:auto;display:inline-block;background:#fff;padding:8px 16px;border-radius:10px;'>
     </td></tr>
     <tr><td style='background:#fff;padding:40px 36px;border-left:1px solid #e5eaf5;border-right:1px solid #e5eaf5;'>
         <h1 style='margin:0 0 12px;font-size:22px;font-weight:700;color:#111827;'>Reset your password 🔑</h1>
@@ -166,11 +173,11 @@ class Auth extends BaseController
         <div style='text-align:center;margin-bottom:28px;'>
             <a href='{$link}' style='display:inline-block;background:#111827;color:#fff;text-decoration:none;padding:14px 36px;border-radius:8px;font-size:15px;font-weight:700;'>Reset Password</a>
         </div>
-        <p style='font-size:12px;color:#9ca3af;'>Or copy: <a href='{$link}' style='color:#1877f2;word-break:break-all;'>{$link}</a></p>
+        <p style='font-size:12px;color:#9ca3af;'>Or copy: <a href='{$link}' style='color:#2898D0;word-break:break-all;'>{$link}</a></p>
     </td></tr>
     <tr><td style='background:#f8faff;border:1px solid #e5eaf5;border-top:none;border-radius:0 0 14px 14px;padding:20px 36px;text-align:center;'>
         <p style='margin:0;font-size:12px;color:#9ca3af;'>If you did not request this, ignore this email.<br>
-        &copy; " . date('Y') . " AITS — <a href='https://alinitservices.com' style='color:#1877f2;text-decoration:none;'>alinitservices.com</a></p>
+        &copy; " . date('Y') . " AITS — <a href='https://alinitservices.com' style='color:#2898D0;text-decoration:none;'>alinitservices.com</a></p>
     </td></tr>
 </table>
 </td></tr>

@@ -23,7 +23,11 @@
 </head>
 <body>
 <div id="sidebar">
-    <div class="brand"><span>💻 AITS</span><small>Admin Panel</small></div>
+    <div class="brand" style="text-align:center;padding:8px 0;">
+        <a href="<?= base_url('admin/dashboard') ?>" style="display:block;text-decoration:none;">
+            <img src="<?= base_url('/public/assets/images/logo.png') ?>" alt="alin it SERVICES" style="height:56px;width:auto;object-fit:contain;display:block;margin:0 auto;">
+        </a>
+    </div>
     <nav class="mt-3">
         <a href="<?= base_url('admin/dashboard') ?>" class="nav-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
         <a href="<?= base_url('admin/customers') ?>" class="nav-link"><i class="bi bi-people"></i> Customers</a>
@@ -55,7 +59,7 @@
 
         <?php if (session()->getFlashdata('success')): ?>
             <div class="alert alert-dismissible fade show d-flex align-items-center gap-3 mb-4"
-                 style="background:#1877f2;border:none;border-radius:10px;color:#fff;font-size:14px;padding:14px 20px;">
+                 style="background:#2898D0;border:none;border-radius:10px;color:#fff;font-size:14px;padding:14px 20px;">
                 <i class="bi bi-check-circle-fill" style="font-size:18px;"></i>
                 <span><?= session()->getFlashdata('success') ?></span>
                 <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" style="filter:brightness(0) invert(1);"></button>
@@ -85,7 +89,7 @@
                                 <?php foreach ($products as $product): ?>
                                 <div class="col-12">
                                     <div class="d-flex align-items-center gap-3 p-3 rounded-3" style="background:#f8faff;border:1px solid #e5eaf5;">
-                                        <div class="product-icon" style="background:<?= esc($product['color'] ?? '#1877f2') ?>">
+                                        <div class="product-icon" style="background:<?= esc($product['color'] ?? '#2898D0') ?>">
                                             <i class="bi <?= esc($product['icon'] ?? 'bi-box-seam') ?>"></i>
                                         </div>
                                         <div style="flex:1;min-width:0;">
@@ -95,7 +99,7 @@
                                             <?php endif; ?>
                                         </div>
                                         <div style="text-align:right;white-space:nowrap;">
-                                            <div style="font-size:15px;font-weight:700;color:#1877f2;">$<?= number_format($product['base_price'] ?? $product['price'], 2) ?></div>
+                                            <div style="font-size:15px;font-weight:700;color:#2898D0;">$<?= number_format($product['base_price'] ?? $product['price'], 2) ?></div>
                                             <div style="font-size:11px;color:#6b7280;">/ <?= esc($product['price_label'] ?? 'month') ?></div>
                                         </div>
                                         <form action="<?= base_url('admin/cart/add/' . $product['id']) ?>" method="POST" style="flex-shrink:0;">
@@ -118,10 +122,10 @@
                 <div class="card border-0 shadow-sm rounded-3" style="position:sticky;top:80px;">
                     <div class="card-header bg-white border-0 pt-4 pb-0 px-4 d-flex justify-content-between align-items-center">
                         <h5 style="font-size:15px;font-weight:700;color:#111827;margin:0;">
-                            <i class="bi bi-cart3 me-2" style="color:#1877f2;"></i>
+                            <i class="bi bi-cart3 me-2" style="color:#2898D0;"></i>
                             Order Cart
                             <?php if (!empty($cart)): ?>
-                                <span class="badge rounded-pill ms-1" style="background:#1877f2;font-size:11px;"><?= count($cart) ?></span>
+                                <span class="badge rounded-pill ms-1" style="background:#2898D0;font-size:11px;"><?= count($cart) ?></span>
                             <?php endif; ?>
                         </h5>
                         <?php if (!empty($cart)): ?>
@@ -143,7 +147,7 @@
                             <?php foreach ($cart as $index => $item): ?>
                                 <?php $cartTotal += $item['total_price']; ?>
                                 <div class="d-flex align-items-start gap-3 mb-3 pb-3" style="border-bottom:1px solid #f0f2f5;">
-                                    <div class="product-icon" style="background:<?= esc($item['color'] ?? '#1877f2') ?>;width:36px;height:36px;font-size:16px;">
+                                    <div class="product-icon" style="background:<?= esc($item['color'] ?? '#2898D0') ?>;width:36px;height:36px;font-size:16px;">
                                         <i class="bi <?= esc($item['icon'] ?? 'bi-box-seam') ?>"></i>
                                     </div>
                                     <div style="flex:1;min-width:0;">
@@ -161,7 +165,7 @@
                                         </form>
                                     </div>
                                     <div style="text-align:right;flex-shrink:0;">
-                                        <div style="font-size:14px;font-weight:700;color:#1877f2;">$<?= number_format($item['total_price'], 2) ?></div>
+                                        <div style="font-size:14px;font-weight:700;color:#2898D0;">$<?= number_format($item['total_price'], 2) ?></div>
                                         <form action="<?= base_url('admin/cart/remove/' . $index) ?>" method="POST" class="mt-1">
                                             <?= csrf_field() ?>
                                             <button type="submit" class="btn btn-sm p-0" style="color:#dc2626;font-size:13px;" title="Remove">
@@ -175,7 +179,7 @@
                             <!-- Total -->
                             <div class="d-flex justify-content-between align-items-center mt-3 pt-3" style="border-top:2px solid #e5eaf5;">
                                 <span style="font-size:14px;font-weight:600;color:#6b7280;">Total</span>
-                                <span style="font-size:20px;font-weight:800;color:#1877f2;">$<?= number_format($cartTotal, 2) ?></span>
+                                <span style="font-size:20px;font-weight:800;color:#2898D0;">$<?= number_format($cartTotal, 2) ?></span>
                             </div>
 
                             <a href="<?= base_url('admin/cart/checkout') ?>" class="btn btn-primary w-100 mt-4">

@@ -15,6 +15,8 @@ use CodeIgniter\Filters\SecureHeaders;
 use App\Filters\AdminFilter;
 use App\Filters\Auth;
 use App\Filters\LocaleFilter;
+use App\Filters\VisitFilter;
+use App\Filters\SeoFilter;
 
 class Filters extends BaseFilters
 {
@@ -31,6 +33,8 @@ class Filters extends BaseFilters
         'adminauth'     => AdminFilter::class,
         'auth'          => Auth::class,
         'locale'        => LocaleFilter::class,
+        'visits'        => VisitFilter::class,
+        'seo'           => SeoFilter::class,
     ];
 
     public array $required = [
@@ -47,6 +51,7 @@ class Filters extends BaseFilters
 
     public array $globals = [
         'before' => [
+            'seo',
             'locale',
             // 'honeypot',
             // 'csrf',
@@ -55,6 +60,8 @@ class Filters extends BaseFilters
         'after' => [
             // 'honeypot',
             // 'secureheaders',
+            'visits',
+            'seo',
         ],
     ];
 

@@ -72,6 +72,16 @@ class Dashboard extends BaseAdmin
             ->orderBy('invoices.due_date', 'ASC')
             ->get()->getResultArray();
 
+        // ── Visits (table may not exist yet until migrare_visits.sql is run) ──
+        $visitStats = null; $topPages = []; $visitSources = []; $recentVisits = [];
+        if ($db->tableExists("visits")) {
+            $visits       = model(\App\Models\VisitModel::class);
+            $visitStats   = $visits->stats();
+            $topPages     = $visits->topPages(10);
+            $visitSources = $visits->sources(30, 10);
+            $recentVisits = $visits->recentEntries(15);
+        }
+
         $data = $this->sharedData([
             'title'              => 'Dashboard',
             'activeNav'          => 'dashboard',
@@ -84,6 +94,10 @@ class Dashboard extends BaseAdmin
             'revenueChange'      => $revenueChange,
             'openTickets'        => $openTickets,
             'recentInvoices'     => $recentInvoices,
+            'visitStats'         => $visitStats,
+            'topPages'           => $topPages,
+            'visitSources'       => $visitSources,
+            'recentVisits'       => $recentVisits,
         ]);
 
         return view('admin/dashboard', $data);

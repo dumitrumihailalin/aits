@@ -12,7 +12,7 @@ class ProductFeatureModel extends Model
     protected $returnType         = 'array';
     protected $allowedFields      = [
         'id', 'product_id', 'name', 'description', 'price',
-        'subscription_type', 'module_type', 'video', 'limit', 'is_active',
+        'subscription_type', 'module_type', 'video', 'limit', 'is_active', 'member_id',
     ];
     protected $useTimestamps = true;
     protected $createdField  = 'created_at';

@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<?= service('request')->getLocale() ?>">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title><?= esc($title) ?></title>
   <meta name="description" content="<?= esc($feature['description'] ?: $feature['name']) ?>">
-  <link rel="canonical" href="<?= base_url('products/' . esc($product['slug']) . '/features/' . esc($feature['id'])) ?>">
+  <link rel="canonical" href="<?= locale_url('products/' . \App\Models\ProductModel::urlSlug($product) . '/features/' . esc($feature['id'])) ?>">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --brand:      #1877f2;
-      --brand-dark: #1259c3;
+      --brand:      #2898D0;
+      --brand-dark: #1C6A92;
       --body-bg:    #f0f2f5;
       --white:      #ffffff;
       --text:       #111827;
@@ -99,6 +99,7 @@
       .site-footer { padding: 20px 16px; margin-top: 40px; }
     }
   </style>
+  <?= hreflang_tags() ?>
 </head>
 <body>
 
@@ -106,11 +107,11 @@
 
 <!-- BREADCRUMB -->
 <nav class="breadcrumb-bar" aria-label="Breadcrumb">
-  <a href="<?= base_url('/') ?>">Home</a>
+  <a href="<?= locale_url() ?>">Home</a>
   <span class="sep">›</span>
-  <a href="<?= base_url('products') ?>">Products</a>
+  <a href="<?= locale_url() ?>#products">Products</a>
   <span class="sep">›</span>
-  <a href="<?= base_url('products/' . esc($product['slug'])) ?>"><?= esc($product['name']) ?></a>
+  <a href="<?= locale_url('products/' . esc($product['slug'])) ?>"><?= esc($product['name']) ?></a>
   <span class="sep">›</span>
   <span class="current"><?= esc($feature['name']) ?></span>
 </nav>
@@ -127,7 +128,7 @@
 <!-- CONTENT -->
 <div class="page-wrap">
 
-  <a href="<?= base_url('products/' . esc($product['slug'])) ?>" class="btn-back">
+  <a href="<?= locale_url('products/' . esc($product['slug'])) ?>" class="btn-back">
     <i class="bi bi-arrow-left"></i> Back to <?= esc($product['name']) ?>
   </a>
 
@@ -171,7 +172,7 @@
     <p style="font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:16px;">
       <?= esc($product['short_description'] ?: $product['description']) ?>
     </p>
-    <a href="<?= base_url('products/' . esc($product['slug'])) ?>" style="display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--brand);text-decoration:none;">
+    <a href="<?= locale_url('products/' . esc($product['slug'])) ?>" style="display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--brand);text-decoration:none;">
       View all features <i class="bi bi-arrow-right"></i>
     </a>
   </div>
@@ -191,9 +192,8 @@
 <footer class="site-footer">
   <p>
     © <?= date('Y') ?> AITS — Alin IT Services &nbsp;·&nbsp;
-    <a href="<?= base_url('products') ?>">Products</a> &nbsp;·&nbsp;
-    <a href="<?= base_url('why-us') ?>">Why Us</a> &nbsp;·&nbsp;
-    <a href="<?= base_url('contact') ?>">Contact</a> &nbsp;·&nbsp;
+    <a href="<?= locale_url('why-us') ?>">Why Us</a> &nbsp;·&nbsp;
+    <a href="<?= locale_url('contact') ?>">Contact</a> &nbsp;·&nbsp;
     <a href="<?= base_url('login') ?>">Sign In</a>
   </p>
 </footer>

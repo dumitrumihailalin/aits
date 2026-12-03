@@ -51,21 +51,21 @@ class TestEmail extends BaseController
             foreach ($p['features'] as $f) {
                 $featureList .= "
                     <li style='margin:4px 0;color:#4b5563;font-size:13px;'>
-                        <span style='color:#1877f2;margin-right:6px;'>✓</span>{$f}
+                        <span style='color:#2898D0;margin-right:6px;'>✓</span>{$f}
                     </li>";
             }
 
             $productRows .= "
             <div style='background:#f8faff;border:1px solid #e5eaf5;border-radius:12px;padding:20px 24px;margin-bottom:16px;'>
               <div style='display:flex;align-items:center;gap:12px;margin-bottom:12px;'>
-                <div style='width:42px;height:42px;background:#1877f2;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;'>
+                <div style='width:42px;height:42px;background:#2898D0;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;'>
                   {$p['icon']}
                 </div>
                 <div style='flex:1;'>
                   <div style='font-size:15px;font-weight:600;color:#111827;'>{$p['name']}</div>
                   <div style='font-size:13px;color:#6b7280;margin-top:1px;'>Monthly subscription</div>
                 </div>
-                <div style='font-size:18px;font-weight:700;color:#1877f2;'>
+                <div style='font-size:18px;font-weight:700;color:#2898D0;'>
                   \${$p['price']}
                 </div>
               </div>
@@ -92,7 +92,7 @@ class TestEmail extends BaseController
 
           <!-- Header -->
           <tr>
-            <td style='background:#1877f2;border-radius:14px 14px 0 0;padding:28px 36px;'>
+            <td style='background:#2898D0;border-radius:14px 14px 0 0;padding:28px 36px;'>
               <table width='100%' cellpadding='0' cellspacing='0'>
                 <tr>
                   <td>
@@ -143,7 +143,7 @@ class TestEmail extends BaseController
               {$productRows}
 
               <!-- Total -->
-              <div style='background:#1877f2;border-radius:10px;padding:16px 24px;margin-top:8px;'>
+              <div style='background:#2898D0;border-radius:10px;padding:16px 24px;margin-top:8px;'>
                 <table width='100%' cellpadding='0' cellspacing='0'>
                   <tr>
                     <td style='color:rgba(255,255,255,.8);font-size:14px;'>Total Monthly</td>
@@ -161,7 +161,7 @@ class TestEmail extends BaseController
                 You can view your full order, manage your subscription, and access all features from your dashboard.
               </p>
               <a href='https://alinitservices.com/dashboard'
-                 style='display:inline-block;background:#1877f2;color:#fff;text-decoration:none;padding:12px 32px;border-radius:8px;font-size:14px;font-weight:700;'>
+                 style='display:inline-block;background:#2898D0;color:#fff;text-decoration:none;padding:12px 32px;border-radius:8px;font-size:14px;font-weight:700;'>
                 Go to Dashboard →
               </a>
             </td>
@@ -174,7 +174,7 @@ class TestEmail extends BaseController
               <table width='100%' cellpadding='0' cellspacing='0'>
                 <tr>
                   <td width='32' valign='top'>
-                    <div style='width:24px;height:24px;background:#1877f2;border-radius:50%;text-align:center;line-height:24px;color:#fff;font-size:12px;font-weight:700;'>1</div>
+                    <div style='width:24px;height:24px;background:#2898D0;border-radius:50%;text-align:center;line-height:24px;color:#fff;font-size:12px;font-weight:700;'>1</div>
                   </td>
                   <td style='padding-left:12px;padding-bottom:12px;'>
                     <div style='font-size:13px;font-weight:600;color:#111827;'>Order Review</div>
@@ -183,7 +183,7 @@ class TestEmail extends BaseController
                 </tr>
                 <tr>
                   <td width='32' valign='top'>
-                    <div style='width:24px;height:24px;background:#1877f2;border-radius:50%;text-align:center;line-height:24px;color:#fff;font-size:12px;font-weight:700;'>2</div>
+                    <div style='width:24px;height:24px;background:#2898D0;border-radius:50%;text-align:center;line-height:24px;color:#fff;font-size:12px;font-weight:700;'>2</div>
                   </td>
                   <td style='padding-left:12px;padding-bottom:12px;'>
                     <div style='font-size:13px;font-weight:600;color:#111827;'>Setup & Configuration</div>
@@ -192,7 +192,7 @@ class TestEmail extends BaseController
                 </tr>
                 <tr>
                   <td width='32' valign='top'>
-                    <div style='width:24px;height:24px;background:#1877f2;border-radius:50%;text-align:center;line-height:24px;color:#fff;font-size:12px;font-weight:700;'>3</div>
+                    <div style='width:24px;height:24px;background:#2898D0;border-radius:50%;text-align:center;line-height:24px;color:#fff;font-size:12px;font-weight:700;'>3</div>
                   </td>
                   <td style='padding-left:12px;'>
                     <div style='font-size:13px;font-weight:600;color:#111827;'>Go Live</div>
@@ -210,9 +210,9 @@ class TestEmail extends BaseController
                 © " . date('Y') . " AITS — Alin IT Services. All rights reserved.
               </p>
               <p style='margin:0;font-size:12px;color:#9ca3af;'>
-                <a href='https://alinitservices.com' style='color:#1877f2;text-decoration:none;'>alinitservices.com</a>
+                <a href='https://alinitservices.com' style='color:#2898D0;text-decoration:none;'>alinitservices.com</a>
                 &nbsp;·&nbsp;
-                <a href='https://alinitservices.com/support' style='color:#1877f2;text-decoration:none;'>Support</a>
+                <a href='https://alinitservices.com/support' style='color:#2898D0;text-decoration:none;'>Support</a>
                 &nbsp;·&nbsp;
                 <a href='https://alinitservices.com/unsubscribe' style='color:#9ca3af;text-decoration:none;'>Unsubscribe</a>
               </p>

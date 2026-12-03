@@ -8,9 +8,12 @@ $nav = static fn(string $key): string => $activeNav === $key ? 'nav-link active'
 
 <div id="sidebar">
     <div class="sidebar-brand">
-        <a href="<?= base_url('/') ?>">
-            <span>💻 AITS</span>
-            <small>Alin IT Services</small>
+        <a href="<?= locale_url() ?>" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">
+            <div style="background:#fff;border:2px solid #2898D0;border-radius:12px;padding:8px 18px;display:inline-flex;align-items:center;">
+                <img src="<?= base_url('/public/assets/images/logo.png') ?>"
+                     alt="alin it SERVICES"
+                     style="height:32px;width:auto;object-fit:contain;display:block;">
+            </div>
         </a>
     </div>
     <nav class="mt-3">

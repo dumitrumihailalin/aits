@@ -22,7 +22,11 @@
 </head>
 <body>
 <div id="sidebar">
-    <div class="brand"><span>💻 AITS</span><small>Admin Panel</small></div>
+    <div class="brand" style="text-align:center;padding:8px 0;">
+        <a href="<?= base_url('admin/dashboard') ?>" style="display:block;text-decoration:none;">
+            <img src="<?= base_url('/public/assets/images/logo.png') ?>" alt="alin it SERVICES" style="height:56px;width:auto;object-fit:contain;display:block;margin:0 auto;">
+        </a>
+    </div>
     <nav class="mt-3">
         <a href="<?= base_url('admin/dashboard') ?>" class="nav-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
         <a href="<?= base_url('admin/customers') ?>" class="nav-link"><i class="bi bi-people"></i> Customers</a>
@@ -100,19 +104,19 @@
                                 <h6 style="font-size:13px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;margin-bottom:16px;">Order Summary</h6>
                                 <?php foreach ($cart as $item): ?>
                                 <div class="d-flex align-items-center gap-3 mb-3">
-                                    <div class="product-icon" style="background:<?= esc($item['color'] ?? '#1877f2') ?>">
+                                    <div class="product-icon" style="background:<?= esc($item['color'] ?? '#2898D0') ?>">
                                         <i class="bi <?= esc($item['icon'] ?? 'bi-box-seam') ?>"></i>
                                     </div>
                                     <div style="flex:1;">
                                         <div style="font-size:13px;font-weight:600;color:#111827;"><?= esc($item['product_name']) ?></div>
                                         <div style="font-size:12px;color:#6b7280;">Qty <?= (int) $item['quantity'] ?> &times; $<?= number_format($item['unit_price'], 2) ?></div>
                                     </div>
-                                    <div style="font-size:14px;font-weight:700;color:#1877f2;">$<?= number_format($item['total_price'], 2) ?></div>
+                                    <div style="font-size:14px;font-weight:700;color:#2898D0;">$<?= number_format($item['total_price'], 2) ?></div>
                                 </div>
                                 <?php endforeach; ?>
                                 <div class="d-flex justify-content-between pt-3" style="border-top:1px solid #e5eaf5;">
                                     <span style="font-size:14px;font-weight:600;">Total</span>
-                                    <span style="font-size:18px;font-weight:800;color:#1877f2;">$<?= number_format($total, 2) ?></span>
+                                    <span style="font-size:18px;font-weight:800;color:#2898D0;">$<?= number_format($total, 2) ?></span>
                                 </div>
                             </div>
 

@@ -14,7 +14,7 @@ class InvoiceModel extends Model
     protected $allowedFields = [
         'id', 'user_id', 'invoice_number', 'amount', 'total_amount',
         'status', 'is_read', 'issue_date', 'due_date',
-        'paid_date', 'notes', 'description', 'deleted_at',
+        'paid_date', 'notes', 'description', 'deleted_at', 'member_id',
     ];
 
     protected $beforeInsert = ['injectUuid'];

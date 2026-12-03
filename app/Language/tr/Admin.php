@@ -3,6 +3,7 @@
 return [
     // Brand
     'panel_name'           => 'Yönetim Paneli',
+    'panel_role_member'    => 'Üye',
     'panel_role'           => 'Yönetici',
 
     // Section labels
@@ -17,8 +18,12 @@ return [
     'nav_features'         => 'Özellikler',
     'nav_customers'        => 'Müşteriler',
     'nav_invoices'         => 'Faturalar',
+    'nav_messages'         => 'Mesajlar',
+    'nav_leads'            => 'Talepler',
     'nav_support'          => 'Destek Talepleri',
+    'nav_visits'           => 'Ziyaretler',
     'nav_profile'          => 'Profil',
+    'nav_members'          => 'Üyeler',
     'nav_settings'         => 'Ayarlar',
     'nav_logout'           => 'Çıkış Yap',
 

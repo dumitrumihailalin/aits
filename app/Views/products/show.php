@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<?= service('request')->getLocale() ?>">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title><?= esc($title) ?></title>
   <meta name="description" content="<?= esc($product['short_description'] ?: $product['description']) ?>">
-  <link rel="canonical" href="<?= base_url('products/' . \App\Models\ProductModel::urlSlug($product)) ?>">
+  <link rel="canonical" href="<?= locale_url('products/' . \App\Models\ProductModel::urlSlug($product)) ?>">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --brand:      #1877f2;
-      --brand-dark: #1259c3;
+      --brand:      #2898D0;
+      --brand-dark: #1C6A92;
       --body-bg:    #f0f2f5;
       --white:      #ffffff;
       --text:       #111827;
@@ -58,8 +58,8 @@
 
     /* ── Flash messages ── */
     .flash-wrap { max-width: 1080px; margin: 20px auto 0; padding: 0 20px; }
-    .flash-success { background: #1877f2; border: none; color: #000; border-radius: 10px; padding: 12px 16px; font-size: 14px; font-weight: 500; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .flash-info    { background: #1877f2; border: none; color: #000; border-radius: 10px; padding: 12px 16px; font-size: 14px; font-weight: 500; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .flash-success { background: #2898D0; border: none; color: #000; border-radius: 10px; padding: 12px 16px; font-size: 14px; font-weight: 500; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .flash-info    { background: #2898D0; border: none; color: #000; border-radius: 10px; padding: 12px 16px; font-size: 14px; font-weight: 500; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .flash-error   { background: #dc2626; border: none; color: #fff; border-radius: 10px; padding: 12px 16px; font-size: 14px; font-weight: 500; }
     .flash-link    { font-size: 13px; font-weight: 600; text-decoration: underline; margin-left: auto; white-space: nowrap; }
     .flash-link:hover { opacity: .8; }
@@ -74,15 +74,15 @@
       overflow-y: auto;
       padding-right: 4px;
       scrollbar-width: thin;
-      scrollbar-color: #1877f2 transparent;
+      scrollbar-color: #2898D0 transparent;
     }
     .features-scroll::-webkit-scrollbar { width: 6px; }
     .features-scroll::-webkit-scrollbar-track { background: transparent; }
-    .features-scroll::-webkit-scrollbar-thumb { background: #1877f2; border-radius: 6px; }
-    .features-scroll::-webkit-scrollbar-thumb:hover { background: #1259c3; }
+    .features-scroll::-webkit-scrollbar-thumb { background: #2898D0; border-radius: 6px; }
+    .features-scroll::-webkit-scrollbar-thumb:hover { background: #1C6A92; }
     .feature-link { text-decoration: none; color: inherit; display: block; }
     .feature-card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 14px; display: flex; align-items: flex-start; gap: 14px; transition: border-color .2s, box-shadow .2s; }
-    .feature-link:hover .feature-card { border-color: var(--brand); box-shadow: 0 2px 12px rgba(24,119,242,.12); }
+    .feature-link:hover .feature-card { border-color: var(--brand); box-shadow: 0 2px 12px rgba(40,152,208,.12); }
     .feature-icon { width: 42px; height: 42px; min-width: 42px; border-radius: 10px; background: #e8f0fe; display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--brand); }
     .feature-name { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
     .feature-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 8px; }
@@ -138,6 +138,7 @@
       .site-footer { padding: 20px 16px; margin-top: 40px; }
     }
   </style>
+  <?= hreflang_tags() ?>
 </head>
 <body>
 
@@ -145,9 +146,9 @@
 
 <!-- BREADCRUMB -->
 <nav class="breadcrumb-bar" aria-label="Breadcrumb">
-  <a href="<?= base_url('/') ?>">Home</a>
+  <a href="<?= locale_url() ?>">Home</a>
   <span class="sep">›</span>
-  <a href="<?= base_url('products') ?>">Products</a>
+  <a href="<?= locale_url() ?>#products">Services</a>
   <span class="sep">›</span>
   <span class="current"><?= esc($product['name']) ?></span>
 </nav>
@@ -243,7 +244,7 @@
         <?php endif; ?>
 
       <?php else: ?>
-        <?php $returnUrl = '/' . ltrim(str_replace(base_url(), '', current_url()), '/'); ?>
+        <?php $returnUrl = '/' . ltrim(str_replace(locale_url(), '', current_url()), '/'); ?>
         <div class="sidebar-status">
           <i class="bi bi-lock-fill" style="color:var(--muted);font-size:18px;flex-shrink:0;"></i>
           <span style="font-size:14px;font-weight:500;">Sign in to purchase</span>
@@ -261,6 +262,52 @@
 
   <!-- Features -->
   <section class="features-section" aria-label="What's included">
+
+    <?php if (! empty($images)): ?>
+    <?php
+      $primaryImg = null;
+      foreach ($images as $img) { if ($img['is_primary']) { $primaryImg = $img; break; } }
+      $primaryImg = $primaryImg ?? $images[0];
+    ?>
+    <div class="product-gallery" style="margin-bottom:28px;">
+      <a href="#" class="prod-img-link"
+         data-original="<?= base_url('uploads/products/' . $product['id'] . '/original/' . $primaryImg['filename']) ?>">
+        <img id="mainProductImg"
+             src="<?= base_url('uploads/products/' . $product['id'] . '/medium/' . $primaryImg['filename']) ?>"
+             alt="<?= esc($product['name']) ?>"
+             style="width:100%;border-radius:14px;cursor:zoom-in;max-height:420px;object-fit:contain;background:#f0f2f5;display:block;">
+      </a>
+      <?php if (count($images) > 1): ?>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+        <?php foreach ($images as $i => $img): ?>
+        <img src="<?= base_url('uploads/products/' . $img['product_id'] . '/thumb/' . $img['filename']) ?>"
+             alt="<?= esc($product['name']) ?> — <?= $i + 1 ?>"
+             data-medium="<?= base_url('uploads/products/' . $img['product_id'] . '/medium/' . $img['filename']) ?>"
+             data-original="<?= base_url('uploads/products/' . $img['product_id'] . '/original/' . $img['filename']) ?>"
+             class="img-thumb <?= $img['is_primary'] ? 'active-thumb' : '' ?>"
+             style="width:64px;height:64px;border-radius:8px;object-fit:cover;cursor:pointer;border:2px solid <?= $img['is_primary'] ? 'var(--brand)' : 'transparent' ?>;transition:border-color .2s;"
+             onclick="switchProductImage(this)">
+        <?php endforeach; ?>
+      </div>
+      <?php endif; ?>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="modal fade" id="imgLightbox" tabindex="-1">
+      <div class="modal-dialog modal-xl modal-dialog-centered" style="background:transparent;">
+        <div class="modal-content" style="background:transparent;border:none;box-shadow:none;">
+          <div class="modal-body p-0 text-center" style="position:relative;">
+            <button type="button" class="btn-close btn-close-white"
+                    data-bs-dismiss="modal"
+                    style="position:absolute;top:-36px;right:0;"></button>
+            <img id="lightboxImg" src="" alt=""
+                 style="max-width:100%;max-height:90vh;border-radius:14px;box-shadow:0 24px 80px rgba(0,0,0,.5);">
+          </div>
+        </div>
+      </div>
+    </div>
+    <?php endif; ?>
+
     <h2>What's included</h2>
 
     <?php if (empty($product['features'])): ?>
@@ -271,7 +318,7 @@
     <?php else: ?>
       <div class="features-scroll">
         <?php foreach ($product['features'] as $feature): ?>
-        <a href="<?= base_url('products/' . esc($product['slug']) . '/features/' . esc($feature['id'])) ?>" class="feature-link">
+        <a href="<?= locale_url('products/' . esc($product['slug']) . '/features/' . esc($feature['id'])) ?>" class="feature-link">
           <div class="feature-card">
             <div class="feature-icon"><i class="bi bi-check2-circle"></i></div>
             <div style="flex:1;min-width:0;">
@@ -297,20 +344,65 @@
         <?php endforeach; ?>
       </div>
     <?php endif; ?>
+
   </section>
 
 </div>
 
+<?php
+  $youtubeUrl = $product['youtube_url'] ?? '';
+  $videoId    = '';
+  if ($youtubeUrl) {
+      if (preg_match('/(?:v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/', $youtubeUrl, $m)) {
+          $videoId = $m[1];
+      }
+  }
+?>
+<?php if ($videoId): ?>
+<div style="max-width:1080px;margin:0 auto 48px;padding:0 20px;">
+  <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.10);">
+    <iframe
+      src="https://www.youtube.com/embed/<?= esc($videoId) ?>"
+      title="<?= esc($product['name']) ?> video"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen
+      style="position:absolute;top:0;left:0;width:100%;height:100%;">
+    </iframe>
+  </div>
+</div>
+<?php endif; ?>
+
 <footer class="site-footer">
   <p>
     © <?= date('Y') ?> AITS — Alin IT Services &nbsp;·&nbsp;
-    <a href="<?= base_url('products') ?>">Products</a> &nbsp;·&nbsp;
-    <a href="<?= base_url('why-us') ?>">Why Us</a> &nbsp;·&nbsp;
-    <a href="<?= base_url('contact') ?>">Contact</a> &nbsp;·&nbsp;
+    <a href="<?= locale_url('why-us') ?>">Why Us</a> &nbsp;·&nbsp;
+    <a href="<?= locale_url('contact') ?>">Contact</a> &nbsp;·&nbsp;
     <a href="<?= base_url('login') ?>">Sign In</a>
   </p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<?php if (! empty($images)): ?>
+<script>
+  const prodImgLink = document.querySelector('.prod-img-link');
+  const mainImg     = document.getElementById('mainProductImg');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightbox    = new bootstrap.Modal(document.getElementById('imgLightbox'));
+
+  prodImgLink.addEventListener('click', e => {
+    e.preventDefault();
+    lightboxImg.src = prodImgLink.dataset.original;
+    lightbox.show();
+  });
+
+  function switchProductImage(thumb) {
+    document.querySelectorAll('.img-thumb').forEach(t => t.style.borderColor = 'transparent');
+    thumb.style.borderColor = 'var(--brand)';
+    mainImg.src = thumb.dataset.medium;
+    prodImgLink.dataset.original = thumb.dataset.original;
+  }
+</script>
+<?php endif; ?>
 </body>
 </html>

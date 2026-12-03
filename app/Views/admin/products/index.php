@@ -26,7 +26,7 @@
 
 <?php if (session()->getFlashdata('success')): ?>
   <div class="alert alert-dismissible fade show d-flex align-items-center gap-3 mb-4"
-       style="background:#1877f2;border:none;border-radius:10px;color:#fff;font-size:14px;padding:14px 20px;">
+       style="background:#2898D0;border:none;border-radius:10px;color:#fff;font-size:14px;padding:14px 20px;">
     <i class="bi bi-check-circle-fill" style="font-size:18px;"></i>
     <span><?= session()->getFlashdata('success') ?></span>
     <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" style="filter:brightness(0) invert(1);"></button>
@@ -46,7 +46,7 @@
   $fq = $featured === 'featured' ? '&featured=featured' : '';
 ?>
 <div class="status-tabs">
-  <a href="<?= base_url('admin/products?' . ltrim($qs . $fq, '&')) ?>"            class="status-tab <?= $status === 'all'      ? 'active' : '' ?>">All <span class="count"><?= $counts['all'] ?></span></a>
+  <a href="<?= base_url('admin/products?' . ltrim($qs, '&')) ?>"            class="status-tab <?= ($status === 'all' && $featured !== 'featured') ? 'active' : '' ?>">All <span class="count"><?= $counts['all'] ?></span></a>
   <a href="<?= base_url('admin/products?status=active' . $qs . $fq) ?>"           class="status-tab <?= $status === 'active'   ? 'active' : '' ?>">Active <span class="count"><?= $counts['active'] ?></span></a>
   <a href="<?= base_url('admin/products?status=inactive' . $qs . $fq) ?>"         class="status-tab <?= $status === 'inactive' ? 'active' : '' ?>">Inactive <span class="count"><?= $counts['inactive'] ?></span></a>
   <a href="<?= base_url('admin/products?featured=featured' . ($status !== 'all' ? '&status=' . esc($status) : '') . $qs) ?>" class="status-tab <?= $featured === 'featured' ? 'active' : '' ?>">⭐ Featured <span class="count"><?= $counts['featured'] ?></span></a>
@@ -93,6 +93,7 @@
           <th>Featured</th>
           <th>Status</th>
           <th>Sort</th>
+          <th>Created by</th>
           <th></th>
         </tr>
       </thead>
@@ -101,7 +102,7 @@
         <tr>
           <td class="ps-4">
             <div style="display:flex;align-items:center;gap:12px;">
-              <div style="width:38px;height:38px;background:<?= esc($product['color'] ?? '#1877f2') ?>;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;">
+              <div style="width:38px;height:38px;background:<?= esc($product['color'] ?? '#2898D0') ?>;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;">
                 <i class="bi <?= esc($product['icon'] ?? 'bi-box-seam') ?>"></i>
               </div>
               <div>
@@ -110,7 +111,7 @@
               </div>
             </div>
           </td>
-          <td style="font-weight:700;color:#1877f2;">
+          <td style="font-weight:700;color:#2898D0;">
             $<?= number_format($product['price'], 2) ?>
             <span style="font-size:12px;color:var(--text-muted);font-weight:400;">/ <?= esc($product['price_label'] ?? 'month') ?></span>
           </td>
@@ -127,6 +128,7 @@
             </span>
           </td>
           <td style="color:var(--text-muted);"><?= $product['sort_order'] ?></td>
+          <td style="font-size:13px;color:var(--text-muted);"><?= esc($product['member_name'] ?? '—') ?: '—' ?></td>
           <td>
             <div class="d-flex gap-2">
               <a href="<?= base_url('admin/products/edit/' . $product['id']) ?>" class="btn btn-sm btn-outline-primary">

@@ -88,7 +88,7 @@
         <div class="card-body p-4">
           <h5 style="font-weight:700;margin-bottom:20px;">Appearance</h5>
           <div class="d-flex align-items-center gap-3 mb-4">
-            <div class="icon-preview" id="iconPreview" style="background:#1877f2;">
+            <div class="icon-preview" id="iconPreview" style="background:#2898D0;">
               <i class="bi bi-box-seam" id="iconEl"></i>
             </div>
             <div style="font-size:13px;color:var(--text-muted);">Live preview</div>
@@ -105,8 +105,8 @@
           <div class="mb-3">
             <label class="form-label fw-semibold" style="font-size:14px;">Color</label>
             <div class="input-group">
-              <input type="color" name="color" id="colorInput" class="form-control form-control-color" value="<?= old('color', '#1877f2') ?>">
-              <input type="text" id="colorText" class="form-control" value="<?= old('color', '#1877f2') ?>" readonly>
+              <input type="color" name="color" id="colorInput" class="form-control form-control-color" value="<?= old('color', '#2898D0') ?>">
+              <input type="text" id="colorText" class="form-control" value="<?= old('color', '#2898D0') ?>" readonly>
             </div>
           </div>
         </div>

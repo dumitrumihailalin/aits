@@ -8,8 +8,11 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
         body { background: #f0f2f5; }
+        .btn-primary { --bs-btn-bg:#2898D0; --bs-btn-border-color:#2898D0; --bs-btn-hover-bg:#1C6A92; --bs-btn-hover-border-color:#1C6A92; --bs-btn-active-bg:#1C6A92; --bs-btn-active-border-color:#1C6A92; }
+        .text-primary { color:#2898D0 !important; }
+        .bg-primary { background-color:#2898D0 !important; }
         #sidebar {
-            width: 250px; min-height: 100vh; background: #1877f2;
+            width: 250px; min-height: 100vh; background: #2898D0;
             position: fixed; top: 0; left: 0; z-index: 100; transition: all 0.3s;
         }
         #sidebar .sidebar-brand { padding: 20px 24px; border-bottom: 1px solid rgba(255,255,255,.15); }
@@ -21,7 +24,7 @@
         #main { margin-left: 250px; min-height: 100vh; display: flex; flex-direction: column; }
         #topbar { background: #fff; border-bottom: 1px solid #e5eaf5; padding: 12px 28px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 99; }
         #topbar .page-title { font-size: 16px; font-weight: 600; color: #111827; margin: 0; }
-        #topbar .avatar { width: 36px; height: 36px; background: #1877f2; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; font-weight: 700; }
+        #topbar .avatar { width: 36px; height: 36px; background: #2898D0; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; font-weight: 700; }
         .content { padding: 28px; flex: 1; }
         @media (max-width: 768px) { #sidebar { left: -250px; } #sidebar.show { left: 0; } #main { margin-left: 0; } }
 
@@ -45,12 +48,12 @@
             display: flex; align-items: center; justify-content: center;
             font-size: 13px; font-weight: 700; color: #fff; flex-shrink: 0;
         }
-        .reply-avatar.customer { background: #1877f2; }
+        .reply-avatar.customer { background: #2898D0; }
         .reply-avatar.admin    { background: #7c3aed; }
 
-        .form-control:focus { border-color: #1877f2; box-shadow: 0 0 0 3px rgba(24,119,242,.12); }
-        .btn-reply { background: #1877f2; color: #fff; border: none; border-radius: 8px; padding: 10px 24px; font-size: 14px; font-weight: 600; }
-        .btn-reply:hover { background: #1259c3; color: #fff; }
+        .form-control:focus { border-color: #2898D0; box-shadow: 0 0 0 3px rgba(40,152,208,.12); }
+        .btn-reply { background: #2898D0; color: #fff; border: none; border-radius: 8px; padding: 10px 24px; font-size: 14px; font-weight: 600; }
+        .btn-reply:hover { background: #1C6A92; color: #fff; }
     </style>
 </head>
 <body>
