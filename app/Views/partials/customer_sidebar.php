@@ -23,6 +23,9 @@ $nav = static fn(string $key): string => $activeNav === $key ? 'nav-link active'
         <a href="<?= base_url('my-products') ?>" class="<?= $nav('products') ?>">
             <i class="bi bi-grid"></i> <?= lang('Customer.products') ?>
         </a>
+        <a href="<?= base_url('modules') ?>"     class="<?= $nav('modules') ?>">
+            <i class="bi bi-grid-3x3-gap"></i> <?= lang('Customer.modules') ?>
+        </a>
         <a href="<?= base_url('cart') ?>"        class="<?= $nav('basket') ?>">
             <i class="bi bi-basket2"></i> <?= lang('Customer.basket') ?>
             <?php if ($cartCount > 0): ?>

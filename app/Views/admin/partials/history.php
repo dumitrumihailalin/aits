@@ -14,9 +14,9 @@ $labels = [
     'closed'         => ['Closed', 'bi-lock', '#6b7280'],
     'image_added'    => ['Image added', 'bi-image', '#2898D0'],
     'image_deleted'  => ['Image removed', 'bi-image', '#dc2626'],
-    'feature_added'  => ['Feature added', 'bi-toggles', '#16a34a'],
-    'feature_edited' => ['Feature edited', 'bi-toggles', '#2898D0'],
-    'feature_deleted'=> ['Feature removed', 'bi-toggles', '#dc2626'],
+    'feature_added'  => ['Module added', 'bi-toggles', '#16a34a'],
+    'feature_edited' => ['Module edited', 'bi-toggles', '#2898D0'],
+    'feature_deleted'=> ['Module removed', 'bi-toggles', '#dc2626'],
 ];
 $fmt = static function ($v): string {
     if ($v === null || $v === '') {

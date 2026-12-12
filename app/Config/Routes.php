@@ -31,6 +31,8 @@ foreach (config('App')->supportedLocales as $locale) {
         $routes->get('products',                               static fn () => redirect()->to(locale_url(), 301));
         $routes->get('products/(:segment)/features/(:segment)', 'Products::feature/$1/$2');
         $routes->get('products/(:segment)',                    'Products::show/$1');
+        $routes->get('crm',                                    'Services::crm');
+        $routes->get('custom-software',                        'Services::customSoftware');
         $routes->get('why-us',                                 'WhyUs::index');
         $routes->get('about',                                  'WhyUs::index');
         $routes->get('contact',                                'Contact::index');
@@ -44,6 +46,10 @@ $routes->get('pow-challenge', 'Leads::challenge');
 
 // SEO: all public pages in all languages
 $routes->get('sitemap.xml', 'Sitemap::index');
+// Old sitemap URL (submitted to Google Search Console for the previous site) → current sitemap
+$routes->get('sitemap_index.xml', static fn () => redirect()->to(base_url('sitemap.xml'), 301));
+// IndexNow ownership key (Bing, Yandex …) — see App\Controllers\IndexNow
+$routes->get(\App\Controllers\IndexNow::KEY . '.txt', 'IndexNow::key');
 
 // Old URLs without language → 301 to the localized version (keeps SEO/backlinks)
 $legacyPublic = static fn () => redirect()->to(locale_url(uri_string()), 301);
@@ -52,6 +58,13 @@ $routes->get('products/(:any)',        $legacyPublic);
 $routes->get('why-us',                 $legacyPublic);
 $routes->get('about',                  $legacyPublic);
 $routes->get('contact',                $legacyPublic);
+$routes->get('crm',                    $legacyPublic);
+$routes->get('custom-software',        $legacyPublic);
+// Pages of the previous site (still in search indexes) → closest current page
+$routes->get('services',               static fn () => redirect()->to(locale_url('custom-software'), 301));
+foreach (['shop', 'erp', 'wms', 'blog'] as $oldPage) {
+    $routes->get($oldPage, static fn () => redirect()->to(locale_url(), 301));
+}
 
 // ── Customer Auth ───────────────────────────────────────
 $routes->get('register',                    'Auth::register');
@@ -74,6 +87,10 @@ $routes->group('', ['filter' => 'auth'], function ($routes) {
 
     // Products selection
     $routes->get('my-products',             'Customer\Products::index');
+    // Modules: the customer subscribes to modules (invoice by email)
+    $routes->get('modules',                 'Customer\Modules::index');
+    $routes->post('modules/subscribe',      'Customer\Modules::subscribe');
+    $routes->post('my-products/subscribe',  'Customer\Modules::subscribe'); // forms opened before the move
     $routes->post('cart/save-all',          'Customer\Cart::saveAll');
 
     // Invoices
@@ -135,13 +152,16 @@ $routes->group('admin', ['filter' => 'adminauth'], function ($routes) {
     $routes->post('products/images/primary/(:num)',       'Admin\Products::setPrimary/$1');
     $routes->post('products/images/delete/(:num)',        'Admin\Products::deleteImage/$1');
 
-    // Features
-    $routes->get('features',                        'Admin\Features::index');
-    $routes->get('features/create',                 'Admin\Features::create');
-    $routes->post('features/store',                 'Admin\Features::store');
-    $routes->get('features/edit/(:segment)',         'Admin\Features::edit/$1');
-    $routes->post('features/update/(:segment)',      'Admin\Features::update/$1');
-    $routes->post('features/delete/(:segment)',      'Admin\Features::delete/$1');
+    // Modules (product_features)
+    $routes->get('module',                          'Admin\Features::index');
+    $routes->get('module/create',                   'Admin\Features::create');
+    $routes->post('module/store',                   'Admin\Features::store');
+    $routes->get('module/edit/(:segment)',           'Admin\Features::edit/$1');
+    $routes->post('module/update/(:segment)',        'Admin\Features::update/$1');
+    $routes->post('module/delete/(:segment)',        'Admin\Features::delete/$1');
+    // Old URLs
+    $routes->get('features',                        static fn () => redirect()->to(base_url('admin/module'), 301));
+    $routes->get('features/(:any)',                 static fn (string $rest) => redirect()->to(base_url('admin/module/' . $rest), 301));
 
     // Visits
     $routes->get('visits',                      'Admin\Visits::index');
@@ -152,6 +172,12 @@ $routes->group('admin', ['filter' => 'adminauth'], function ($routes) {
     // Customers
     $routes->get('customers',                   'Admin\Customers::index');
     $routes->get('customers/(:segment)',        'Admin\Customers::show/$1');
+    $routes->post('customers/delete/(:segment)', 'Admin\Customers::delete/$1');
+
+    // Client presentation email
+    $routes->get('email-template',          'Admin\EmailTemplate::index');
+    $routes->get('email-template/preview',  'Admin\EmailTemplate::preview');
+    $routes->post('email-template/send',    'Admin\EmailTemplate::send');
     
     // Invoices
     $routes->get('invoices',                        'Admin\Invoices::index');

@@ -15,7 +15,7 @@ return [
     // Sidebar nav items
     'nav_dashboard'        => 'Kontrol Paneli',
     'nav_products'         => 'Ürünler',
-    'nav_features'         => 'Özellikler',
+    'nav_features'         => 'Modüller',
     'nav_customers'        => 'Müşteriler',
     'nav_invoices'         => 'Faturalar',
     'nav_messages'         => 'Mesajlar',

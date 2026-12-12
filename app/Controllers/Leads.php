@@ -254,7 +254,7 @@ class Leads extends BaseController
                 'button'  => 'Deschide în admin',
                 'note'    => 'IP: ' . esc($data['ip']),
             ]));
-            $svc->send();
+            send_mail($svc, 'lead admin');
         } catch (\Throwable $e) {
             log_message('error', 'Lead admin email failed: ' . $e->getMessage());
         }
@@ -307,7 +307,7 @@ class Leads extends BaseController
             $svc->setReplyTo('support@alinitservices.com', 'Alin IT Services');
             $svc->setSubject($subject);
             $svc->setMessage($html);
-            $svc->send();
+            send_mail($svc, 'lead customer');
         } catch (\Throwable $e) {
             log_message('error', 'Lead customer email failed: ' . $e->getMessage());
         }

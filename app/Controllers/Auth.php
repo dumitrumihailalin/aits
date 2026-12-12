@@ -74,14 +74,15 @@ class Auth extends BaseController
             }
         }
 
+        if (! $userId) {
+            return redirect()->back()->with('errors', ['registration' => 'Registration failed. Please try again.'])->withInput();
+        }
+
         $this->sendVerificationEmail(
             $this->request->getPost('email'),
             $this->request->getPost('name'),
             $token
         );
-        if (! $userId) {
-            return redirect()->back()->with('errors', ['registration' => 'Registration failed. Please try again.'])->withInput();
-        }
         return redirect()->to(base_url('register/success'));
     }
 
@@ -134,6 +135,8 @@ class Auth extends BaseController
             $token = bin2hex(random_bytes(32));
             $this->userModel->update($user['id'], ['verification_token' => $token]);
             $this->sendVerificationEmail($user['email'], $user['name'], $token);
+        } else {
+            mail_log('SKIP [resend verification] to=' . $email . ' ' . ($user ? 'already verified' : 'no account'));
         }
 
         return redirect()->back()->with('success', 'If that email exists and is unverified, we sent a new link.');
@@ -294,7 +297,7 @@ class Auth extends BaseController
                 'Verify Email Address',
                 'This link expires in <strong>24 hours</strong>. If you did not create an account, ignore this email.'
             ));
-            $svc->send();
+            send_mail($svc, 'verification');
         } catch (\Exception $e) {
             log_message('error', 'Verification email failed: ' . $e->getMessage());
         }
@@ -316,7 +319,7 @@ class Auth extends BaseController
                 'Reset Password',
                 'This link expires in <strong>1 hour</strong>. If you did not request this, ignore this email.'
             ));
-            $svc->send();
+            send_mail($svc, 'password reset');
         } catch (\Exception $e) {
             log_message('error', 'Reset email failed: ' . $e->getMessage());
         }

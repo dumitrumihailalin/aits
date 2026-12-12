@@ -54,7 +54,7 @@
         <i class="bi bi-box-seam-fill"></i>
         <span class="nav-label"><?= lang('Admin.nav_products') ?></span>
       </a>
-      <a href="<?= base_url('admin/features') ?>" class="nav-item <?= ($activeNav ?? '') === 'features' ? 'active' : '' ?>">
+      <a href="<?= base_url('admin/module') ?>" class="nav-item <?= ($activeNav ?? '') === 'features' ? 'active' : '' ?>">
         <i class="bi bi-toggles"></i>
         <span class="nav-label"><?= lang('Admin.nav_features') ?></span>
       </a>
@@ -91,6 +91,10 @@
         <?php if ($unreadMessages > 0): ?>
           <span class="nav-badge"><?= $unreadMessages ?></span>
         <?php endif; ?>
+      </a>
+      <a href="<?= base_url('admin/email-template') ?>" class="nav-item <?= ($activeNav ?? '') === 'email_template' ? 'active' : '' ?>">
+        <i class="bi bi-envelope-paper-fill"></i>
+        <span class="nav-label">Email template</span>
       </a>
       <a href="<?= base_url('admin/leads') ?>" class="nav-item <?= ($activeNav ?? '') === 'leads' ? 'active' : '' ?>">
         <i class="bi bi-inbox-fill"></i>

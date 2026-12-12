@@ -200,6 +200,7 @@ class Invoices extends BaseController
             'paid_date' => date('Y-m-d'),
         ]);
         Activity::log('invoice', $id, 'paid');
+        (new \App\Libraries\Subscriptions())->activateInvoice($id);
 
         return redirect()->to(base_url('admin/invoices/' . $id))->with('success', 'Invoice marked as paid.');
     }
@@ -212,6 +213,7 @@ class Invoices extends BaseController
             'paid_date' => null,
         ]);
         Activity::log('invoice', $id, 'unpaid');
+        (new \App\Libraries\Subscriptions())->suspendInvoice($id);
 
         return redirect()->to(base_url('admin/invoices/' . $id))->with('success', 'Invoice marked as unpaid.');
     }
@@ -221,6 +223,7 @@ class Invoices extends BaseController
     {
         $this->invoiceModel->update($id, ['deleted_at' => date('Y-m-d H:i:s')]);
         Activity::log('invoice', $id, 'deleted');
+        (new \App\Libraries\Subscriptions())->cancelInvoice($id);
 
         return redirect()->to(base_url('admin/invoices'))->with('success', 'Invoice deleted.');
     }

@@ -234,6 +234,17 @@
             </div>
         </div>
 
+        <!-- Modules: the customer picks what they need -->
+        <div class="stat-card mb-4" id="modules">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                    <h3 style="font-size:15px;font-weight:600;color:#111827;margin:0;"><i class="bi bi-grid-3x3-gap me-2 text-primary"></i><?= lang('Customer.dash_modules') ?></h3>
+                    <div style="font-size:13px;color:#6b7280;"><?= lang('Customer.dash_modules_sub') ?></div>
+                </div>
+            </div>
+            <?= view('customer/partials/module_picker', ['catalog' => $catalog, 'owned' => $owned, 'padded' => false]) ?>
+        </div>
+
         <!-- Active Products -->
         <?php if (! empty($activeProducts)): ?>
         <div class="row g-3 mb-4">

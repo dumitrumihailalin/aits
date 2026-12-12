@@ -88,5 +88,5 @@ class Autoload extends AutoloadConfig
      *
      * @var list<string>
      */
-    public $helpers = ['locale'];
+    public $helpers = ['locale', 'mail'];
 }

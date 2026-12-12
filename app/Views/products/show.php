@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title><?= esc($title) ?></title>
   <meta name="description" content="<?= esc($product['short_description'] ?: $product['description']) ?>">
+  <?php /* Module pages are thin, single-language DB content: keep them out of search results (links still followed). */ ?>
+  <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="<?= locale_url('products/' . \App\Models\ProductModel::urlSlug($product)) ?>">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />

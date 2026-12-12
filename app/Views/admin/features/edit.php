@@ -1,13 +1,13 @@
 <?= $this->extend('layouts/admin') ?>
 
 <?php $activeNav  = 'features'; ?>
-<?php $breadcrumb = 'Edit Feature'; ?>
+<?php $breadcrumb = 'Edit Module'; ?>
 
 <?= $this->section('content') ?>
 
 <div class="page-header">
   <div style="display:flex;align-items:center;gap:10px;">
-    <a href="<?= base_url('admin/features') ?>" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left"></i></a>
+    <a href="<?= base_url('admin/module') ?>" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left"></i></a>
     <div class="page-title">Edit — <?= esc($feature['name']) ?></div>
   </div>
 </div>
@@ -22,7 +22,7 @@
   </div>
 <?php endif; ?>
 
-<form action="<?= base_url('admin/features/update/' . $feature['id']) ?>" method="POST">
+<form action="<?= base_url('admin/module/update/' . $feature['id']) ?>" method="POST">
   <?= csrf_field() ?>
 
   <div class="row g-4">
@@ -31,7 +31,7 @@
 
       <div class="card border-0 shadow-sm rounded-3 mb-4">
         <div class="card-body p-4">
-          <h5 style="font-weight:700;margin-bottom:20px;">Feature Information</h5>
+          <h5 style="font-weight:700;margin-bottom:20px;">Module Information</h5>
 
           <div class="mb-3">
             <label class="form-label fw-semibold" style="font-size:14px;">Product</label>
@@ -47,7 +47,7 @@
           </div>
 
           <div class="mb-3">
-            <label class="form-label fw-semibold" style="font-size:14px;">Feature Name</label>
+            <label class="form-label fw-semibold" style="font-size:14px;">Module Name</label>
             <input type="text" name="name" class="form-control"
                    value="<?= old('name', $feature['name']) ?>" required>
           </div>
@@ -119,13 +119,13 @@
       </div>
 
       <div class="d-grid gap-2">
-        <button type="submit" class="btn btn-primary"><i class="bi bi-save me-1"></i> Update Feature</button>
-        <a href="<?= base_url('admin/features') ?>" class="btn btn-outline-secondary">Cancel</a>
+        <button type="submit" class="btn btn-primary"><i class="bi bi-save me-1"></i> Update Module</button>
+        <a href="<?= base_url('admin/module') ?>" class="btn btn-outline-secondary">Cancel</a>
         <hr class="my-1">
         <button type="button" class="btn btn-outline-danger btn-delete"
-                data-action="<?= base_url('admin/features/delete/' . $feature['id']) ?>"
+                data-action="<?= base_url('admin/module/delete/' . $feature['id']) ?>"
                 data-label="<?= esc($feature['name']) ?>">
-          <i class="bi bi-trash me-1"></i> Delete Feature
+          <i class="bi bi-trash me-1"></i> Delete Module
         </button>
       </div>
 

@@ -183,7 +183,7 @@ class Auth extends BaseController
 </td></tr>
 </table>
 </body></html>");
-            $svc->send();
+            send_mail($svc, 'admin reset');
         } catch (\Exception $e) {
             log_message('error', 'Admin reset email failed: ' . $e->getMessage());
         }

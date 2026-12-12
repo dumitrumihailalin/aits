@@ -15,11 +15,14 @@
   .badge-closed      { background:#f3f4f6;color:#374151; }
 </style>
 
-<div class="page-header">
+<div class="page-header d-flex flex-wrap gap-2 align-items-center justify-content-between">
   <div style="display:flex;align-items:center;gap:10px;">
     <a href="<?= base_url('admin/customers') ?>" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left"></i></a>
     <div class="page-title"><?= esc($customer['name']) ?></div>
   </div>
+  <button type="button" class="btn btn-sm btn-outline-danger js-delete"
+          data-action="<?= base_url('admin/customers/delete/' . $customer['id']) ?>"
+          data-label="<?= esc($customer['name'] . ' (' . $customer['email'] . ') with ' . count($invoices) . ' invoice(s) and ' . count($tickets) . ' ticket(s)', 'attr') ?>"><i class="bi bi-trash"></i> Delete customer</button>
 </div>
 
 <div class="row g-4">
@@ -134,5 +137,7 @@
 
   </div>
 </div>
+
+<?= view('admin/partials/delete_confirm') ?>
 
 <?= $this->endSection() ?>

@@ -28,6 +28,7 @@ $fieldError = static fn (string $f) => isset($errors[$f]) ? '<span class="f-err"
               'url'   => 'https://alinitservices.com/',
               'logo'  => $logoUrl,
               'email' => 'support@alinitservices.com',
+              'telephone' => \App\Libraries\Company::PHONE_E164,
           ],
           [
               '@type'      => 'WebSite',
@@ -48,6 +49,16 @@ $fieldError = static fn (string $f) => isset($errors[$f]) ? '<span class="f-err"
               'inLanguage'          => $curLocale,
               'publisher'           => ['@id' => 'https://alinitservices.com/#org'],
               'featureList'         => array_map(static fn ($k) => lang('Landing.mod_' . $k), array_keys($modules)),
+          ],
+          [
+              '@type'      => 'FAQPage',
+              '@id'        => locale_url() . '#faq',
+              'inLanguage' => $curLocale,
+              'mainEntity' => array_map(static fn ($n) => [
+                  '@type'          => 'Question',
+                  'name'           => lang('Pages.faq' . $n . '_q'),
+                  'acceptedAnswer' => ['@type' => 'Answer', 'text' => lang('Pages.faq' . $n . '_a')],
+              ], range(1, 7)),
           ],
       ],
   ];
@@ -71,8 +82,7 @@ $fieldError = static fn (string $f) => isset($errors[$f]) ? '<span class="f-err"
   <meta name="twitter:title" content="<?= esc($title) ?>">
   <meta name="twitter:description" content="<?= esc($metaDesc) ?>">
   <meta name="theme-color" content="#0b2540">
-  <?= hreflang_tags() ?>
-  <script type="application/ld+json"><?= json_encode($jsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
+<?= view('partials/seo_head', ['jsonLd' => $jsonLd]) ?>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
@@ -277,6 +287,15 @@ $fieldError = static fn (string $f) => isset($errors[$f]) ? '<span class="f-err"
       .mock-chart { height: 100px; }
       .foot-grid { grid-template-columns: 1fr; gap: 24px; }
     }
+    /* ── FAQ ── */
+    .faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 0 22px; }
+    .faq-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary h3 { font-size: 17px; font-weight: 700; margin: 0; }
+    .faq-item summary i { color: var(--brand); font-size: 18px; transition: transform .2s; flex-shrink: 0; }
+    .faq-item[open] summary i { transform: rotate(45deg); }
+    .faq-item p { color: var(--muted); margin: 0 0 18px; }
   </style>
 </head>
 <body>
@@ -510,6 +529,24 @@ $fieldError = static fn (string $f) => isset($errors[$f]) ? '<span class="f-err"
   </div>
 </section>
 
+<!-- ═══ FAQ ═══ -->
+<section class="section alt" id="faq">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <span class="tag"><?= lang('Pages.faq_tag') ?></span>
+      <h2><?= lang('Pages.faq_title') ?></h2>
+    </header>
+    <div class="faq-list">
+      <?php for ($n = 1; $n <= 7; $n++): ?>
+      <details class="faq-item reveal"<?= $n === 1 ? ' open' : '' ?>>
+        <summary><h3><?= lang('Pages.faq' . $n . '_q') ?></h3><i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+        <p><?= lang('Pages.faq' . $n . '_a') ?></p>
+      </details>
+      <?php endfor; ?>
+    </div>
+  </div>
+</section>
+
 <?php if (! empty($items)): ?>
 <!-- ═══ PRODUCTS / SERVICES ═══ -->
 <section class="section" id="products">
@@ -564,6 +601,9 @@ $fieldError = static fn (string $f) => isset($errors[$f]) ? '<span class="f-err"
         <h4><?= lang('Landing.footer_nav') ?></h4>
         <ul>
           <li><a href="#modules"><?= lang('Landing.hero_cta2') ?></a></li>
+          <li><a href="<?= locale_url('crm') ?>"><?= lang('Services.also_crm') ?></a></li>
+          <li><a href="<?= locale_url('custom-software') ?>"><?= lang('Services.also_cs') ?></a></li>
+          <li><a href="#faq"><?= lang('Pages.faq_tag') ?></a></li>
           <li><a href="<?= locale_url('why-us') ?>"><?= lang('Nav.why_us') ?></a></li>
           <li><a href="#request"><?= lang('Landing.hero_cta') ?></a></li>
         </ul>
@@ -572,6 +612,9 @@ $fieldError = static fn (string $f) => isset($errors[$f]) ? '<span class="f-err"
         <h4><?= lang('Nav.contact') ?></h4>
         <ul>
           <li><a href="mailto:support@alinitservices.com"><i class="bi bi-envelope"></i> support@alinitservices.com</a></li>
+          <?php foreach (\App\Libraries\Company::PHONES as $tel): ?>
+          <li><a href="tel:<?= $tel ?>"><i class="bi bi-telephone"></i> <?= \App\Libraries\Company::phoneDisplay($tel) ?></a></li>
+          <?php endforeach; ?>
           <li><a href="<?= base_url('login') ?>"><i class="bi bi-person"></i> <?= lang('Nav.sign_in') ?></a></li>
         </ul>
       </div>

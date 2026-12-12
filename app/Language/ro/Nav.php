@@ -3,6 +3,9 @@
 return [
     'home'        => 'Acasă',
     'products'    => 'Servicii',
+    'erp'         => 'ERP',
+    'crm'         => 'CRM',
+    'custom_software' => 'Software la comandă',
     'why_us'      => 'De Ce Noi',
     'contact'     => 'Contact',
     'dashboard'   => 'Tablou de bord',

@@ -56,7 +56,7 @@ class Features extends BaseController
         $features = $builder->get()->getResultArray();
 
         return view('admin/features/index', [
-            'title'     => 'Features',
+            'title'     => 'Modules',
             'features'  => $features,
             'products'  => $this->productModel->orderBy('name', 'ASC')->findAll(),
             'search'    => $search,
@@ -69,7 +69,7 @@ class Features extends BaseController
     public function create()
     {
         return view('admin/features/create', [
-            'title'    => 'Add Feature',
+            'title'    => 'Add Module',
             'products' => $this->productModel->orderBy('name', 'ASC')->findAll(),
         ]);
     }
@@ -99,7 +99,7 @@ class Features extends BaseController
 
         Activity::log('product', (string) $this->request->getPost('product_id'), 'feature_added', ['feature' => $this->request->getPost('name')]);
 
-        return redirect()->to(base_url('admin/features'))->with('success', 'Feature added successfully.');
+        return redirect()->to(base_url('admin/module'))->with('success', 'Module added successfully.');
     }
 
     // ── Edit form ────────────────────────────────────────
@@ -108,11 +108,11 @@ class Features extends BaseController
         $feature = $this->featureModel->find($id);
 
         if (! $feature) {
-            return redirect()->to(base_url('admin/features'))->with('error', 'Feature not found.');
+            return redirect()->to(base_url('admin/module'))->with('error', 'Module not found.');
         }
 
         return view('admin/features/edit', [
-            'title'    => 'Edit Feature',
+            'title'    => 'Edit Module',
             'feature'  => $feature,
             'products' => $this->productModel->orderBy('name', 'ASC')->findAll(),
         ]);
@@ -130,7 +130,7 @@ class Features extends BaseController
 
         $feature = $this->featureModel->find($id);
         if (! $feature) {
-            return redirect()->to(base_url('admin/features'))->with('error', 'Feature not found.');
+            return redirect()->to(base_url('admin/module'))->with('error', 'Module not found.');
         }
 
         $data = [
@@ -152,7 +152,7 @@ class Features extends BaseController
             Activity::log('product', (string) $data['product_id'], 'feature_edited', ['feature' => $feature['name']] + $changes);
         }
 
-        return redirect()->to(base_url('admin/features'))->with('success', 'Feature updated successfully.');
+        return redirect()->to(base_url('admin/module'))->with('success', 'Module updated successfully.');
     }
 
     // ── Delete ───────────────────────────────────────────
@@ -161,12 +161,12 @@ class Features extends BaseController
         $feature = $this->featureModel->find($id);
 
         if (! $feature) {
-            return redirect()->to(base_url('admin/features'))->with('error', 'Feature not found.');
+            return redirect()->to(base_url('admin/module'))->with('error', 'Module not found.');
         }
 
         $this->featureModel->delete($id);
         Activity::log('product', (string) $feature['product_id'], 'feature_deleted', ['feature' => $feature['name']]);
 
-        return redirect()->to(base_url('admin/features'))->with('success', 'Feature deleted.');
+        return redirect()->to(base_url('admin/module'))->with('success', 'Module deleted.');
     }
 }

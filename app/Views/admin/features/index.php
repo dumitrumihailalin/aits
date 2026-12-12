@@ -17,10 +17,10 @@
 
 <div class="page-header">
   <div>
-    <div class="page-title">Features</div>
+    <div class="page-title">Modules</div>
   </div>
-  <a href="<?= base_url('admin/features/create') ?>" class="btn-aits btn-aits-primary">
-    <i class="bi bi-plus-circle"></i> Add Feature
+  <a href="<?= base_url('admin/module/create') ?>" class="btn-aits btn-aits-primary">
+    <i class="bi bi-plus-circle"></i> Add Module
   </a>
 </div>
 
@@ -46,14 +46,14 @@
       . ($productId ? '&product_id=' . urlencode($productId) : '');
 ?>
 <div class="status-tabs">
-  <a href="<?= base_url('admin/features?' . ltrim($qs, '&')) ?>"            class="status-tab <?= $status === 'all'      ? 'active' : '' ?>">All</a>
-  <a href="<?= base_url('admin/features?status=active' . $qs) ?>"           class="status-tab <?= $status === 'active'   ? 'active' : '' ?>">Active</a>
-  <a href="<?= base_url('admin/features?status=inactive' . $qs) ?>"         class="status-tab <?= $status === 'inactive' ? 'active' : '' ?>">Inactive</a>
+  <a href="<?= base_url('admin/module?' . ltrim($qs, '&')) ?>"            class="status-tab <?= $status === 'all'      ? 'active' : '' ?>">All</a>
+  <a href="<?= base_url('admin/module?status=active' . $qs) ?>"           class="status-tab <?= $status === 'active'   ? 'active' : '' ?>">Active</a>
+  <a href="<?= base_url('admin/module?status=inactive' . $qs) ?>"         class="status-tab <?= $status === 'inactive' ? 'active' : '' ?>">Inactive</a>
 </div>
 
 <div class="card border-0 shadow-sm rounded-3 mb-4">
   <div class="card-body p-3">
-    <form method="GET" action="<?= base_url('admin/features') ?>">
+    <form method="GET" action="<?= base_url('admin/module') ?>">
       <?php if ($status !== 'all'): ?>
         <input type="hidden" name="status" value="<?= esc($status) ?>">
       <?php endif; ?>
@@ -82,7 +82,7 @@
         <div class="col-auto d-flex gap-2">
           <button type="submit" class="btn btn-primary">Filter</button>
           <?php if ($search || $productId || $status !== 'all'): ?>
-            <a href="<?= base_url('admin/features') ?>" class="btn btn-outline-secondary">Clear</a>
+            <a href="<?= base_url('admin/module') ?>" class="btn btn-outline-secondary">Clear</a>
           <?php endif; ?>
         </div>
       </div>
@@ -95,17 +95,17 @@
     <?php if (empty($features)): ?>
       <div class="text-center py-5 text-muted">
         <i class="bi bi-list-stars" style="font-size:40px;"></i>
-        <p class="mt-3">No features yet. <a href="<?= base_url('admin/features/create') ?>">Add your first feature</a>.</p>
+        <p class="mt-3">No modules yet. <a href="<?= base_url('admin/module/create') ?>">Add your first module</a>.</p>
       </div>
     <?php else: ?>
     <table class="table table-hover mb-0">
       <thead style="background:#f8faff;font-size:12px;color:#6b7280;">
         <tr>
           <th class="ps-4 py-3">Product</th>
-          <th>Feature</th>
+          <th>Module</th>
           <th>Price</th>
           <th>Subscription</th>
-          <th>Module</th>
+          <th>Type</th>
           <th>Limit</th>
           <th>Status</th>
           <th></th>
@@ -158,11 +158,11 @@
           </td>
           <td>
             <div class="d-flex gap-2">
-              <a href="<?= base_url('admin/features/edit/' . $f['id']) ?>" class="btn btn-sm btn-outline-primary">
+              <a href="<?= base_url('admin/module/edit/' . $f['id']) ?>" class="btn btn-sm btn-outline-primary">
                 <i class="bi bi-pencil"></i>
               </a>
               <button type="button" class="btn btn-sm btn-outline-danger btn-delete"
-                      data-action="<?= base_url('admin/features/delete/' . $f['id']) ?>"
+                      data-action="<?= base_url('admin/module/delete/' . $f['id']) ?>"
                       data-label="<?= esc($f['name']) ?>">
                 <i class="bi bi-trash"></i>
               </button>

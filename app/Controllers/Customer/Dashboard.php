@@ -5,6 +5,7 @@ use App\Controllers\BaseController;
 use App\Models\CartModel;
 use App\Models\InvoiceModel;
 use App\Models\SupportTicketModel;
+use App\Libraries\Subscriptions;
 
 class Dashboard extends BaseController
 {
@@ -15,6 +16,7 @@ class Dashboard extends BaseController
         $cartModel    = new CartModel();
         $invoiceModel = new InvoiceModel();
         $ticketModel  = new SupportTicketModel();
+        $subs         = new Subscriptions();
 
         $allProducts    = $cartModel->getActiveProducts($userId);
         $invoices       = $invoiceModel->getByUser($userId);
@@ -34,6 +36,9 @@ class Dashboard extends BaseController
             'openTickets'    => $openTickets,
             'nextInvoice'    => $nextInvoice,
             'recentInvoices' => array_slice($invoices, 0, 5),
+            // Modules the customer can pick (same catalogue as My products)
+            'catalog'        => $subs->catalog(),
+            'owned'          => $subs->userModules((string) $userId),
         ]);
     }
 }

@@ -1,16 +1,49 @@
+<?php
+/**
+ * "Why us" — public page, texts in app/Language/{locale}/Pages.php.
+ * Vars: title, metaDesc, activeNav
+ */
+$curLocale = service('request')->getLocale();
+$pageUrl   = locale_url('why-us');
+$jsonLd    = [
+    '@context' => 'https://schema.org',
+    '@graph'   => [
+        [
+            '@type'       => 'AboutPage',
+            '@id'         => $pageUrl . '#page',
+            'url'         => $pageUrl,
+            'name'        => $title,
+            'description' => $metaDesc,
+            'inLanguage'  => $curLocale,
+            'isPartOf'    => ['@id' => 'https://alinitservices.com/#website'],
+            'about'       => ['@id' => 'https://alinitservices.com/#org'],
+        ],
+        [
+            '@type'           => 'BreadcrumbList',
+            'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => lang('Nav.home'), 'item' => locale_url()],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => lang('Nav.why_us'), 'item' => $pageUrl],
+            ],
+        ],
+    ],
+];
+?>
 <!DOCTYPE html>
-<html lang="<?= service('request')->getLocale() ?>">
+<html lang="<?= $curLocale ?>">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title><?= esc($title) ?></title>
   <meta name="description" content="<?= esc($metaDesc) ?>">
-  <link rel="canonical" href="<?= locale_url('why-us') ?>">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="<?= $pageUrl ?>">
   <meta property="og:title"       content="<?= esc($title) ?>">
   <meta property="og:description" content="<?= esc($metaDesc) ?>">
   <meta property="og:type"        content="website">
-  <meta property="og:url"         content="<?= locale_url('why-us') ?>">
+  <meta property="og:url"         content="<?= $pageUrl ?>">
   <meta property="og:site_name"   content="AitsAI — Alin IT Services">
+  <meta name="twitter:title"       content="<?= esc($title) ?>">
+  <meta name="twitter:description" content="<?= esc($metaDesc) ?>">
 <?= view('partials/og_image') ?>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
@@ -114,7 +147,7 @@
       .section { padding: 48px 16px; }
     }
   </style>
-  <?= hreflang_tags() ?>
+<?= view('partials/seo_head', ['jsonLd' => $jsonLd]) ?>
 </head>
 <body>
 
@@ -123,127 +156,77 @@
 <main>
   <!-- ═══ HERO ══════════════════════════════════════════ -->
   <section class="page-hero">
-    <div class="badge-tag">Why AITS</div>
-    <h1>Built for Businesses Like Yours</h1>
-    <p>We don't just sell software — we become part of your team. Here's why 500+ companies chose us.</p>
+    <div class="badge-tag"><?= lang('Pages.why_badge') ?></div>
+    <h1><?= lang('Pages.why_h1') ?></h1>
+    <p><?= lang('Pages.why_lead') ?></p>
   </section>
 
   <!-- ═══ KEY BENEFITS ══════════════════════════════════ -->
   <section class="section">
     <div class="section-header">
-      <div class="section-tag">Our Strengths</div>
-      <h2 class="section-title">What sets us apart</h2>
-      <p class="section-sub">Every decision we make is focused on helping your business run better.</p>
+      <div class="section-tag"><?= lang('Pages.why_tag') ?></div>
+      <h2 class="section-title"><?= lang('Pages.why_title') ?></h2>
+      <p class="section-sub"><?= lang('Pages.why_sub') ?></p>
     </div>
     <div class="why-grid">
+      <?php foreach ([1 => 'bi-shield-lock', 2 => 'bi-wifi-off', 3 => 'bi-sliders', 4 => 'bi-grid-3x3-gap', 5 => 'bi-headset', 6 => 'bi-receipt'] as $n => $icon): ?>
       <div class="why-card">
-        <div class="why-icon"><i class="bi bi-shield-check"></i></div>
-        <h3 class="why-title">Enterprise Security</h3>
-        <p class="why-text">Your data is protected with AES-256 encryption, automated backups, and 24/7 threat monitoring. We comply with industry standards so you don't have to worry.</p>
+        <div class="why-icon"><i class="bi <?= $icon ?>"></i></div>
+        <h3 class="why-title"><?= lang('Pages.w' . $n . '_t') ?></h3>
+        <p class="why-text"><?= lang('Pages.w' . $n . '_d') ?></p>
       </div>
-      <div class="why-card">
-        <div class="why-icon"><i class="bi bi-headset"></i></div>
-        <h3 class="why-title">24/7 Expert Support</h3>
-        <p class="why-text">Our support team is always available — not a chatbot, real engineers who know your setup and can resolve issues fast, any time of day or night.</p>
-      </div>
-      <div class="why-card">
-        <div class="why-icon"><i class="bi bi-lightning-charge-fill"></i></div>
-        <h3 class="why-title">Fast Onboarding</h3>
-        <p class="why-text">Get fully set up in hours, not weeks. We handle migration, configuration and training so your team hits the ground running from day one.</p>
-      </div>
-      <div class="why-card">
-        <div class="why-icon"><i class="bi bi-bar-chart-fill"></i></div>
-        <h3 class="why-title">Scalable Plans</h3>
-        <p class="why-text">Start with what you need today and scale as you grow. No lock-in contracts, no surprise fees — just flexible plans that grow with your business.</p>
-      </div>
-      <div class="why-card">
-        <div class="why-icon"><i class="bi bi-clock-history"></i></div>
-        <h3 class="why-title">99.9% Uptime SLA</h3>
-        <p class="why-text">We stand behind our infrastructure with a contractual 99.9% uptime guarantee. Redundant servers, failover routing, and proactive monitoring included.</p>
-      </div>
-      <div class="why-card">
-        <div class="why-icon"><i class="bi bi-currency-dollar"></i></div>
-        <h3 class="why-title">Transparent Pricing</h3>
-        <p class="why-text">What you see is what you pay. No hidden setup fees, no annual traps. Every plan comes with a 30-day money-back guarantee — zero risk.</p>
-      </div>
+      <?php endforeach; ?>
     </div>
   </section>
 
-  <!-- ═══ STATS ═══════════════════════════════════════════ -->
-  <section class="section section-white" aria-label="Company stats">
+  <!-- ═══ FACTS ═══════════════════════════════════════════ -->
+  <section class="section section-white" aria-label="<?= esc(lang('Pages.facts_title')) ?>">
     <div class="section-header">
-      <div class="section-tag">By the Numbers</div>
-      <h2 class="section-title">Trusted by businesses across Europe</h2>
+      <div class="section-tag"><?= lang('Pages.facts_tag') ?></div>
+      <h2 class="section-title"><?= lang('Pages.facts_title') ?></h2>
     </div>
     <div class="stats-row">
-      <div class="stat-box"><div class="stat-num">500+</div><div class="stat-lbl">Happy Clients</div></div>
-      <div class="stat-box"><div class="stat-num">99.9%</div><div class="stat-lbl">Uptime SLA</div></div>
-      <div class="stat-box"><div class="stat-num">24/7</div><div class="stat-lbl">Support Available</div></div>
-      <div class="stat-box"><div class="stat-num">30-day</div><div class="stat-lbl">Money-back Guarantee</div></div>
+      <?php foreach ([1 => '18', 2 => '1', 3 => '≤ 1', 4 => '100%'] as $n => $num): ?>
+      <div class="stat-box"><div class="stat-num"><?= $num ?></div><div class="stat-lbl"><?= lang('Pages.fact' . $n . '_l') ?></div></div>
+      <?php endforeach; ?>
     </div>
   </section>
 
   <!-- ═══ HOW IT WORKS ══════════════════════════════════ -->
-  <section class="section" aria-label="How it works">
+  <section class="section" aria-label="<?= esc(lang('Pages.proc_title')) ?>">
     <div class="section-header">
-      <div class="section-tag">The Process</div>
-      <h2 class="section-title">Up and running in 4 simple steps</h2>
+      <div class="section-tag"><?= lang('Pages.proc_tag') ?></div>
+      <h2 class="section-title"><?= lang('Pages.proc_title') ?></h2>
     </div>
     <div class="process-list">
+      <?php for ($n = 1; $n <= 4; $n++): ?>
       <div class="process-item">
-        <div class="process-num">1</div>
+        <div class="process-num"><?= $n ?></div>
         <div class="process-body">
-          <h3>Register & Choose a Plan</h3>
-          <p>Create your free account in under 2 minutes and browse plans that fit your business size and budget.</p>
+          <h3><?= lang('Pages.p' . $n . '_t') ?></h3>
+          <p><?= lang('Pages.p' . $n . '_d') ?></p>
         </div>
       </div>
-      <div class="process-item">
-        <div class="process-num">2</div>
-        <div class="process-body">
-          <h3>We Set Everything Up</h3>
-          <p>Our team handles the full onboarding — configuration, data migration, domain setup — so you don't have to touch a single config file.</p>
-        </div>
-      </div>
-      <div class="process-item">
-        <div class="process-num">3</div>
-        <div class="process-body">
-          <h3>Your Team Gets Trained</h3>
-          <p>We run a tailored walkthrough for your team so everyone is confident from day one. Documentation and video guides are always available.</p>
-        </div>
-      </div>
-      <div class="process-item">
-        <div class="process-num">4</div>
-        <div class="process-body">
-          <h3>Grow with Ongoing Support</h3>
-          <p>We stay with you — monitoring, updates, feature requests and 24/7 support throughout your subscription.</p>
-        </div>
-      </div>
+      <?php endfor; ?>
     </div>
   </section>
 
   <!-- ═══ CTA ═══════════════════════════════════════════ -->
   <section class="cta-section">
-    <h2>Ready to experience the AITS difference?</h2>
-    <p>Join 500+ businesses already running smarter with AITS.</p>
+    <h2><?= lang('Pages.cta_title') ?></h2>
+    <p><?= lang('Pages.cta_text') ?></p>
     <div class="hero-btns">
-      <a href="<?= base_url('register') ?>" class="btn-hero-primary">
-        <i class="bi bi-building-check"></i> Get Started Free
+      <a href="<?= locale_url() ?>#request" class="btn-hero-primary">
+        <i class="bi bi-send"></i> <?= lang('Pages.cta_btn1') ?>
       </a>
       <a href="<?= locale_url('contact') ?>" class="btn-hero-secondary">
-        <i class="bi bi-chat-dots"></i> Talk to Us
+        <i class="bi bi-chat-dots"></i> <?= lang('Pages.cta_btn2') ?>
       </a>
     </div>
   </section>
 </main>
 
-<footer class="site-footer">
-  <p>
-    © <?= date('Y') ?> AITS — Alin IT Services &nbsp;·&nbsp;
-    <a href="<?= locale_url('why-us') ?>">Why Us</a> &nbsp;·&nbsp;
-    <a href="<?= locale_url('contact') ?>">Contact</a> &nbsp;·&nbsp;
-    <a href="<?= base_url('login') ?>">Sign In</a>
-  </p>
-</footer>
+<?= view('partials/public_footer') ?>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <?= view('partials/tracking') ?>

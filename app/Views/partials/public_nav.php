@@ -52,6 +52,8 @@ $locales = [
 
   <div class="nav-links" id="navLinks" role="list">
     <a href="<?= locale_url() ?>"        class="nav-link-item <?= $active === 'home'     ? 'nav-active' : '' ?>"><?= lang('Nav.home') ?></a>
+    <a href="<?= locale_url('crm') ?>"      class="nav-link-item <?= $active === 'crm'      ? 'nav-active' : '' ?>"><?= lang('Nav.crm') ?></a>
+    <a href="<?= locale_url('custom-software') ?>" class="nav-link-item <?= $active === 'custom-software' ? 'nav-active' : '' ?>"><?= lang('Nav.custom_software') ?></a>
     <a href="<?= locale_url('why-us') ?>"   class="nav-link-item <?= $active === 'why-us'   ? 'nav-active' : '' ?>"><?= lang('Nav.why_us') ?></a>
     <a href="<?= locale_url('contact') ?>"  class="nav-link-item <?= $active === 'contact'   ? 'nav-active' : '' ?>"><?= lang('Nav.contact') ?></a>
 

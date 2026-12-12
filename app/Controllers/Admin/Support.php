@@ -270,7 +270,7 @@ class Support extends BaseController
 </td></tr>
 </table>
 </body></html>");
-            $svc->send();
+            send_mail($svc, 'ticket reply');
         } catch (\Exception $e) {
             log_message('error', 'Ticket email failed: ' . $e->getMessage());
         }

@@ -3,6 +3,9 @@
 return [
     'home'        => 'Home',
     'products'    => 'Servizi',
+    'erp'         => 'ERP',
+    'crm'         => 'CRM',
+    'custom_software' => 'Software su misura',
     'why_us'      => 'Perché Noi',
     'contact'     => 'Contatti',
     'dashboard'   => 'Pannello',

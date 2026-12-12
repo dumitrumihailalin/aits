@@ -1,16 +1,72 @@
+<?php
+/**
+ * Contact — public page, texts in app/Language/{locale}/Pages.php.
+ * Vars: title, metaDesc, activeNav
+ */
+$curLocale = service('request')->getLocale();
+$pageUrl   = locale_url('contact');
+$jsonLd    = [
+    '@context' => 'https://schema.org',
+    '@graph'   => [
+        [
+            '@type'       => 'ContactPage',
+            '@id'         => $pageUrl . '#page',
+            'url'         => $pageUrl,
+            'name'        => $title,
+            'description' => $metaDesc,
+            'inLanguage'  => $curLocale,
+            'isPartOf'    => ['@id' => 'https://alinitservices.com/#website'],
+            'about'       => ['@id' => 'https://alinitservices.com/#org'],
+        ],
+        [
+            '@type'         => 'Organization',
+            '@id'           => 'https://alinitservices.com/#org',
+            'name'          => 'Alin IT Services',
+            'alternateName' => 'AITS',
+            'url'           => 'https://alinitservices.com/',
+            'logo'          => base_url('public/assets/images/logo.png'),
+            'email'         => 'support@alinitservices.com',
+            'telephone'     => \App\Libraries\Company::PHONES,
+            'contactPoint'  => [
+                '@type'             => 'ContactPoint',
+                'contactType'       => 'customer support',
+                'email'             => 'support@alinitservices.com',
+                'telephone'         => \App\Libraries\Company::PHONE_E164,
+                'availableLanguage' => ['Romanian', 'English', 'German', 'French', 'Italian', 'Spanish', 'Greek', 'Bulgarian', 'Turkish'],
+                'hoursAvailable'    => [
+                    '@type'     => 'OpeningHoursSpecification',
+                    'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+                    'opens'     => '09:00',
+                    'closes'    => '16:00',
+                ],
+            ],
+        ],
+        [
+            '@type'           => 'BreadcrumbList',
+            'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => lang('Nav.home'), 'item' => locale_url()],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => lang('Nav.contact'), 'item' => $pageUrl],
+            ],
+        ],
+    ],
+];
+?>
 <!DOCTYPE html>
-<html lang="<?= service('request')->getLocale() ?>">
+<html lang="<?= $curLocale ?>">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title><?= esc($title) ?></title>
   <meta name="description" content="<?= esc($metaDesc) ?>">
-  <link rel="canonical" href="<?= locale_url('contact') ?>">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="<?= $pageUrl ?>">
   <meta property="og:title"       content="<?= esc($title) ?>">
   <meta property="og:description" content="<?= esc($metaDesc) ?>">
   <meta property="og:type"        content="website">
-  <meta property="og:url"         content="<?= locale_url('contact') ?>">
+  <meta property="og:url"         content="<?= $pageUrl ?>">
   <meta property="og:site_name"   content="AitsAI — Alin IT Services">
+  <meta name="twitter:title"       content="<?= esc($title) ?>">
+  <meta name="twitter:description" content="<?= esc($metaDesc) ?>">
 <?= view('partials/og_image') ?>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
@@ -111,7 +167,7 @@
       .form-card, .info-card { padding: 24px; }
     }
   </style>
-  <?= hreflang_tags() ?>
+<?= view('partials/seo_head', ['jsonLd' => $jsonLd]) ?>
 </head>
 <body>
 
@@ -120,9 +176,9 @@
 <main>
   <!-- ═══ HERO ══════════════════════════════════════════ -->
   <section class="page-hero">
-    <div class="badge-tag">Get in Touch</div>
-    <h1>Contact Us</h1>
-    <p>Have a question or want to start a project? We reply within one business day.</p>
+    <div class="badge-tag"><?= lang('Pages.c_badge') ?></div>
+    <h1><?= lang('Pages.c_h1') ?></h1>
+    <p><?= lang('Pages.c_lead') ?></p>
   </section>
 
   <!-- ═══ CONTACT FORM + INFO ═══════════════════════════ -->
@@ -130,8 +186,8 @@
 
     <!-- Form -->
     <div class="form-card">
-      <h2>Send us a message</h2>
-      <p class="sub">Fill in the form and our team will get back to you shortly.</p>
+      <h2><?= lang('Pages.c_form_title') ?></h2>
+      <p class="sub"><?= lang('Pages.c_form_sub') ?></p>
 
       <?php if (session()->getFlashdata('success')): ?>
         <div class="alert-success">
@@ -157,40 +213,40 @@
         </div>
 
         <div class="field">
-          <label class="field-label" for="name">Full Name</label>
-          <input type="text" id="name" name="name" placeholder="John Smith"
-                 value="<?= old('name') ?>" required />
+          <label class="field-label" for="name"><?= lang('Pages.c_name') ?></label>
+          <input type="text" id="name" name="name" placeholder="<?= esc(lang('Pages.c_name_ph')) ?>"
+                 value="<?= esc(old('name') ?? '') ?>" autocomplete="name" required />
         </div>
 
         <div class="field">
-          <label class="field-label" for="email">Email Address</label>
-          <input type="email" id="email" name="email" placeholder="john@company.com"
-                 value="<?= old('email') ?>" required />
+          <label class="field-label" for="email"><?= lang('Pages.c_email') ?></label>
+          <input type="email" id="email" name="email" placeholder="<?= esc(lang('Pages.c_email_ph')) ?>"
+                 value="<?= esc(old('email') ?? '') ?>" autocomplete="email" required />
         </div>
 
         <div class="field">
-          <label class="field-label" for="interest">Interested in (optional)</label>
+          <label class="field-label" for="interest"><?= lang('Pages.c_interest') ?></label>
           <select id="interest" name="interest">
-            <option value="">— Select —</option>
-            <?php foreach (\App\Controllers\Contact::INTERESTS as $key => $label): ?>
-              <option value="<?= $key ?>" <?= old('interest') === $key ? 'selected' : '' ?>><?= esc($label) ?></option>
+            <option value=""><?= lang('Pages.c_select') ?></option>
+            <?php $preset = old('interest') ?? (string) service('request')->getGet('interest'); foreach (array_keys(\App\Controllers\Contact::INTERESTS) as $key): ?>
+              <option value="<?= $key ?>" <?= $preset === $key ? 'selected' : '' ?>><?= esc(lang('Pages.int_' . $key)) ?></option>
             <?php endforeach; ?>
           </select>
         </div>
 
         <div class="field">
-          <label class="field-label" for="subject">Subject</label>
-          <input type="text" id="subject" name="subject" placeholder="What can we help you with?"
-                 value="<?= old('subject') ?>" required />
+          <label class="field-label" for="subject"><?= lang('Pages.c_subject') ?></label>
+          <input type="text" id="subject" name="subject" placeholder="<?= esc(lang('Pages.c_subject_ph')) ?>"
+                 value="<?= esc(old('subject') ?? '') ?>" required />
         </div>
 
         <div class="field">
-          <label class="field-label" for="message">Message</label>
-          <textarea id="message" name="message" placeholder="Tell us more about your project or question..." required><?= old('message') ?></textarea>
+          <label class="field-label" for="message"><?= lang('Pages.c_message') ?></label>
+          <textarea id="message" name="message" placeholder="<?= esc(lang('Pages.c_message_ph')) ?>" required><?= esc(old('message') ?? '') ?></textarea>
         </div>
 
         <button type="submit" class="btn-submit" id="contactSubmit">
-          <i class="bi bi-send"></i> Send Message
+          <i class="bi bi-send"></i> <?= lang('Pages.c_submit') ?>
         </button>
         <div id="contactPowStatus" class="pow-status" style="margin-top:10px;font-size:12px;color:#6b7280;">
           <?= lang('Landing.f_checking') ?>
@@ -203,12 +259,12 @@
     <!-- Sidebar -->
     <aside>
       <div class="info-card">
-        <h3>Contact Information</h3>
+        <h3><?= lang('Pages.c_info_title') ?></h3>
 
         <div class="info-item">
           <div class="info-icon"><i class="bi bi-envelope-fill"></i></div>
           <div>
-            <div class="info-label">Email</div>
+            <div class="info-label"><?= lang('Pages.c_email_l') ?></div>
             <div class="info-value">
               <a href="mailto:support@alinitservices.com">support@alinitservices.com</a>
             </div>
@@ -216,9 +272,19 @@
         </div>
 
         <div class="info-item">
+          <div class="info-icon"><i class="bi bi-telephone-fill"></i></div>
+          <div>
+            <div class="info-label"><?= lang('Landing.f_phone') ?></div>
+            <div class="info-value">
+              <?= \App\Libraries\Company::phoneLinks('<br>', '') ?>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-item">
           <div class="info-icon"><i class="bi bi-globe"></i></div>
           <div>
-            <div class="info-label">Website</div>
+            <div class="info-label"><?= lang('Pages.c_website_l') ?></div>
             <div class="info-value">
               <a href="<?= locale_url() ?>">alinitservices.com</a>
             </div>
@@ -228,36 +294,29 @@
         <div class="info-item">
           <div class="info-icon"><i class="bi bi-clock-fill"></i></div>
           <div>
-            <div class="info-label">Business Hours</div>
-            <div class="info-value">Mon – Fri, 9:00 – 16:00 (UTC+2)</div>
+            <div class="info-label"><?= lang('Pages.c_hours_l') ?></div>
+            <div class="info-value"><?= lang('Pages.c_hours') ?></div>
           </div>
         </div>
 
         <div class="info-item">
           <div class="info-icon"><i class="bi bi-headset"></i></div>
           <div>
-            <div class="info-label">Support</div>
-            <div class="info-value">24/7 for active subscribers</div>
+            <div class="info-label"><?= lang('Pages.c_support_l') ?></div>
+            <div class="info-value"><?= lang('Pages.c_support') ?></div>
           </div>
         </div>
 
         <div class="response-badge">
           <i class="bi bi-lightning-charge-fill"></i>
-          <span><strong>Fast response:</strong> we reply within 1 business day.</span>
+          <span><?= lang('Pages.c_fast') ?></span>
         </div>
       </div>
     </aside>
   </div>
 </main>
 
-<footer class="site-footer">
-  <p>
-    © <?= date('Y') ?> AITS — Alin IT Services &nbsp;·&nbsp;
-    <a href="<?= locale_url('why-us') ?>">Why Us</a> &nbsp;·&nbsp;
-    <a href="<?= locale_url('contact') ?>">Contact</a> &nbsp;·&nbsp;
-    <a href="<?= base_url('login') ?>">Sign In</a>
-  </p>
-</footer>
+<?= view('partials/public_footer') ?>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <?= view('partials/tracking', ['conversion' => session()->getFlashdata('contact_conv') ? 'contact' : null]) ?>

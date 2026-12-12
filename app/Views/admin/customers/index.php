@@ -31,6 +31,13 @@
   </div>
 <?php endif; ?>
 
+<?php if (session()->getFlashdata('error')): ?>
+  <div class="alert alert-danger alert-dismissible fade show mb-4" style="border-radius:10px;font-size:14px;">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i><?= esc(session()->getFlashdata('error')) ?>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+<?php endif; ?>
+
 <div class="status-tabs">
   <a href="<?= base_url('admin/customers') ?>" class="status-tab <?= $verified === 'all'      ? 'active' : '' ?>">All <span class="count"><?= $counts['all'] ?></span></a>
   <a href="<?= base_url('admin/customers?verified=verified') ?>" class="status-tab <?= $verified === 'verified' ? 'active' : '' ?>">✓ Verified <span class="count"><?= $counts['verified'] ?></span></a>
@@ -102,6 +109,9 @@
           <td style="font-size:13px;color:var(--text-muted);"><?= date('M d, Y', strtotime($customer['created_at'])) ?></td>
           <td>
             <a href="<?= base_url('admin/customers/' . $customer['id']) ?>" class="btn btn-sm btn-outline-primary">View</a>
+            <button type="button" class="btn btn-sm btn-outline-danger js-delete" title="Delete"
+                    data-action="<?= base_url('admin/customers/delete/' . $customer['id']) ?>"
+                    data-label="<?= esc($customer['name'] . ' (' . $customer['email'] . ') with all their invoices, orders and tickets', 'attr') ?>"><i class="bi bi-trash"></i></button>
           </td>
         </tr>
         <?php endforeach; ?>
@@ -110,5 +120,7 @@
     <?php endif; ?>
   </div>
 </div>
+
+<?= view('admin/partials/delete_confirm') ?>
 
 <?= $this->endSection() ?>

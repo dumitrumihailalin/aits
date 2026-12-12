@@ -10,7 +10,7 @@ use CodeIgniter\HTTP\ResponseInterface;
 class AdminFilter implements FilterInterface
 {
     /** Admin areas a "member" may use (path prefixes after "admin/"). */
-    public const MEMBER_AREAS = ['dashboard', 'products', 'features', 'invoices', 'profile'];
+    public const MEMBER_AREAS = ['dashboard', 'products', 'module', 'features', 'invoices', 'profile'];
 
     public function before(RequestInterface $request, $arguments = null)
     {

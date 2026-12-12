@@ -15,7 +15,7 @@ return [
     // Sidebar nav items
     'nav_dashboard'        => 'Табло',
     'nav_products'         => 'Продукти',
-    'nav_features'         => 'Функции',
+    'nav_features'         => 'Модули',
     'nav_customers'        => 'Клиенти',
     'nav_invoices'         => 'Фактури',
     'nav_messages'         => 'Съобщения',

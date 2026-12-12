@@ -360,6 +360,6 @@ class Cart extends BaseController
         $emailService->setTo($customer['email'], $customer['name']);
         $emailService->setSubject('Your AITS Order — ' . $invoiceNumber);
         $emailService->setMessage($html);
-        $emailService->send();
+        send_mail($emailService, 'order');
     }
 }

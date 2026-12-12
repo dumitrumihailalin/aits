@@ -15,7 +15,7 @@ return [
     // Sidebar nav items
     'nav_dashboard'        => 'Dashboard',
     'nav_products'         => 'Products',
-    'nav_features'         => 'Features',
+    'nav_features'         => 'Modules',
     'nav_customers'        => 'Customers',
     'nav_invoices'         => 'Invoices',
     'nav_messages'         => 'Messages',

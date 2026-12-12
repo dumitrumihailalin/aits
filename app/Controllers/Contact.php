@@ -20,8 +20,8 @@ class Contact extends BaseController
     public function index()
     {
         return view('contact', [
-            'title'     => 'Contact Us — Alin IT Services',
-            'metaDesc'  => 'Get in touch with the AITS team. We reply within one business day.',
+            'title'     => lang('Pages.c_meta_title'),
+            'metaDesc'  => lang('Pages.c_meta_desc'),
             'activeNav' => 'contact',
         ]);
     }
@@ -32,7 +32,7 @@ class Contact extends BaseController
 
         // Honeypot: real people never see this field. Pretend it worked.
         if (trim((string) $this->request->getPost('website')) !== '') {
-            return redirect()->to($back)->with('success', 'Thanks! We received your message and will reply soon.');
+            return redirect()->to($back)->with('success', lang('Pages.c_success', ['']));
         }
 
         $ip = $this->request->getIPAddress();
@@ -109,7 +109,7 @@ class Contact extends BaseController
                 <p>{$message}</p>
                 {$adminLink}
             ");
-            $svc->send();
+            send_mail($svc, 'contact admin');
         } catch (\Exception $e) {
             log_message('error', 'Contact internal email failed: ' . $e->getMessage());
         }
@@ -139,13 +139,13 @@ class Contact extends BaseController
             $svc->setReplyTo('support@alinitservices.com', 'Alin IT Services');
             $svc->setSubject(lang('Landing.fb_contact_subject', [], $loc));
             $svc->setMessage($html);
-            $svc->send();
+            send_mail($svc, 'contact visitor');
         } catch (\Throwable $e) {
             log_message('error', 'Contact confirmation email failed: ' . $e->getMessage());
         }
 
         return redirect()->to($back)
-            ->with('success', "Thanks, {$name}! We received your message and will reply soon.")
+            ->with('success', lang('Pages.c_success', [$name]))
             ->with('contact_conv', 1);
     }
 }

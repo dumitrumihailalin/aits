@@ -15,7 +15,7 @@ return [
     // Sidebar nav items
     'nav_dashboard'        => 'Πίνακας Ελέγχου',
     'nav_products'         => 'Προϊόντα',
-    'nav_features'         => 'Χαρακτηριστικά',
+    'nav_features'         => 'Ενότητες',
     'nav_customers'        => 'Πελάτες',
     'nav_invoices'         => 'Τιμολόγια',
     'nav_messages'         => 'Μηνύματα',
