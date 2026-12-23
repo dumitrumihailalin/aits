@@ -41,9 +41,9 @@ class Email extends BaseConfig
     public string $SMTPUser = 'support@alinitservices.com';
 
     /**
-     * SMTP Password
+     * SMTP Password — never in code: set email.SMTPPass in .env (local and server).
      */
-    public string $SMTPPass = 'Alin.Dumitru1987!';
+    public string $SMTPPass = '';
 
     /**
      * SMTP Port
